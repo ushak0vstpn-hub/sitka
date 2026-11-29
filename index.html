@@ -148,10 +148,32 @@ label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .si-conv{font-size:12px;color:var(--ink);white-space:nowrap}
 .si-z{background:none;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:4px 8px;font:12px var(--fb);cursor:pointer;margin-left:2px;min-height:30px}
 .si-z.on{border-color:#2F8A78;color:#5DCAA5}
+#smBox.si .smrow{display:none}   /* v54: «соцмережі загалом» у «Сітці» не показується */
+#smBox.si .si-rows,#smBox.si .si-addw{display:block}
+.si-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.si-cnt{font-size:12px;color:var(--muted)}
+#smBox.si .si-row{grid-template-columns:230px auto 1fr}
+#smBox.si .si-row .si-nm{overflow:hidden}
+.si-pl{font-size:11px;color:#E2B93B;border:1px solid #5b4f20;border-radius:999px;padding:0 6px;margin-left:6px;font-weight:500;white-space:nowrap}
+.si-addb{width:100%;margin-top:8px;border:1.5px dashed var(--line);background:transparent;border-radius:10px;padding:8px 10px;color:var(--muted);cursor:pointer;font:14px var(--fb);text-align:left}
+.si-form{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.si-fn{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--sheet);color:var(--ink);font:16px var(--fb)}
+.si-cols{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.si-col{width:24px;height:24px;border-radius:6px;border:2px solid transparent;cursor:pointer;padding:0}
+.si-col.on{border-color:var(--ink)}
+.si-plc{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.si-fb{display:flex;gap:12px;align-items:center}
+.si-ok{background:var(--acc);color:var(--acc-ink);border:0;border-radius:8px;padding:7px 14px;font:600 14px var(--fb);cursor:pointer}
+.si-msg{font-size:13px;color:#C0413A}
+.si-srow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.si-srow .si-nm{flex:1;display:flex;min-width:140px}
+.si-srow.arch{opacity:.55}
+.si-up{min-width:34px}
 #smBox.si .si-sum{display:block;margin-top:4px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .si-sum b{color:var(--ink)}
 @media (max-width:480px){
-  #smBox.si .si-row,#smBox.si .smrow{grid-template-columns:1fr auto}
+  #smBox.si .si-row,#smBox.si .smrow{grid-template-columns:minmax(0,1fr)}
+  #smBox.si .si-row .smin{justify-self:end}
   #smBox.si .smcmp{grid-column:1/-1;text-align:left;margin-top:-2px}
 }
 textarea{width:100%;min-height:72px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);line-height:1.45}
@@ -1354,11 +1376,11 @@ div.tl-b{cursor:default}
       <div class="fhint">Записи збираються в „Переглянути весь тиждень“ і в звіт для Claude</div>
     </div>
     <div id="smBox" hidden>
-      <label class="f" for="smH" id="smLbl">📱 Час у соцмережах</label>
-      <div class="si-row si-only"><span class="si-nm"><i class="si-dot" style="background:#B46FD8"></i>Instagram</span><span class="smin"><input id="igM" type="number" inputmode="numeric" min="0" max="1440" step="1" placeholder="хв" aria-label="Instagram, хвилин"><span class="smu">хв</span><span class="si-conv" id="igConv"></span><button type="button" class="si-z" id="igZ" title="Сьогодні не заходив">0</button></span><span id="igCmp" class="smcmp" hidden></span></div>
-      <div class="si-row si-only"><span class="si-nm"><i class="si-dot" style="background:#D86A6A"></i>YouTube</span><span class="smin"><input id="ytM" type="number" inputmode="numeric" min="0" max="1440" step="1" placeholder="хв" aria-label="YouTube, хвилин"><span class="smu">хв</span><span class="si-conv" id="ytConv"></span><button type="button" class="si-z" id="ytZ" title="Сьогодні не заходив">0</button></span><span id="ytCmp" class="smcmp" hidden></span></div>
+      <div class="si-head"><label class="f" for="smH" id="smLbl">📱 Час у соцмережах</label><span class="si-cnt si-only" id="siCnt"></span></div>
+      <div class="si-only si-rows" id="siRows"></div>
       <div class="smrow"><span class="si-nm si-only"><i class="si-dot" style="background:var(--muted)"></i><span>Соцмережі загалом<small>категорія iPhone, з Telegram</small></span></span><span class="smin"><input id="smH" type="number" inputmode="numeric" min="0" max="24" step="1" aria-label="Години в соцмережах"><span class="smu">год</span><input id="smM" type="number" inputmode="numeric" min="0" max="59" step="1" aria-label="Хвилини в соцмережах"><span class="smu">хв</span></span><span id="smCmp" class="smcmp" hidden></span></div>
       <div class="si-sum si-only" id="siSum"></div>
+      <div class="si-only si-addw" id="siAdd"></div>
       <div class="fhint" id="smHint">Дивись iPhone → Параметри → Екранний час → Соцмережі за день</div>
     </div>
     </div>
@@ -1581,10 +1603,12 @@ const wk=()=>isoWeek(weekStart);
 
 /* ---------- state ---------- */
 function ensureRoutine(){ if(!state.routine||!Array.isArray(state.routine.items)) state.routine={items:[],log:(state.routine&&state.routine.log)||{},water:{},v:2}; state.routine.log=state.routine.log||{}; }
-const APP_VERSION=53, APP_DATE="24.11.2026";
+const APP_VERSION=54, APP_DATE="29.11.2026";
 const SCHEMA=5;
 /* what's new: "for" = all | grid | diary */
 const CHANGELOG=[
+ {v:54,date:"29.11.2026",items:[
+   {t:"📱 Екранний час: тепер свій список застосунків (до 5) — додавай будь-який у журналі чи ⚙️ → „Екранний час“. Поле „соцмережі загалом“ прибрано. У Гравці рахуються лише позначені застосунки — зараз YouTube.",for:"grid"}]},
  {v:53,date:"24.11.2026",items:[
    {t:"Фокус тижня: дія, доведена до 100%, сама відмічається в сітці. Нотатки до дій і опор тепер на тиждень — з понеділка чисті, минулі можна переглянути. «Активність» рахує вихідні так само, як будні.",for:"grid"}]},
  {v:52,date:"24.11.2026",items:[
@@ -2173,6 +2197,7 @@ function renderSettings(){
   if(own||!hasGrid()){ const ed=document.createElement("div"); cb.appendChild(ed); catEditor(ed,s.cats=s.cats||[],re=>{ save(); rebuildCats(); render(); if(re) renderSettings(); }); }
   const fl=sec("Поля нової задачі","Які поля показувати у формі «Нова задача»."); const fw=document.createElement("div"); fw.className="chips";
   [["time","Час"],["dur","Тривалість"],["imp","Важливість"],["rep","Повтор"]].forEach(([k,l])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.setAttribute("aria-pressed",s.fields[k]!==false);b.onclick=()=>{s.fields[k]=s.fields[k]===false;changed(true);};fw.appendChild(b);}); fl.appendChild(fw);
+  if(siOn()){ const es=sec("Екранний час","Мої застосунки · порядок = порядок у журналі"); const eb=document.createElement("div"); eb.id="siSet"; es.appendChild(eb); siSettings(eb); }
   const a=sec("Колір акценту"); const ab=document.createElement("div"); a.appendChild(ab); accentPicker(ab,()=>{save();renderSettings();});
   { const fs=sec("Шрифти"); const fb=document.createElement("div"); fs.appendChild(fb); fontPicker(fb,()=>{save();renderSettings();}); }
   const tp=sec("Підказки"); const tb=document.createElement("button"); tb.type="button"; tb.className="xbtn"; tb.textContent="Показати підказки знову"; tb.onclick=()=>{ s.tips=0; save(); closeSettings(); showView("grid"); renderTips(); }; tp.appendChild(tb);
@@ -3468,7 +3493,7 @@ const PL_SUBS=[
  ["bal","balSleepWe","Сон у вихідні","P","Середній сон у Сб і Нд відносно 8 годин"],
  ["bal","balClose","Час з близькими","P","Поки немає даних"]];
 const PL_T5={disT3days:["Дні з Топ-5","Днів, коли обрано щонайменше 3 задачі Топ-5"],disT3done:["Топ-5 виконано","Скільки обраних задач Топ-5 виконано"],disQuick:["Мінімум закрито","Днів, коли виконано щонайменше 3 задачі Топ-5"],fokFinish:["Завершеність","Задачі Топ-5, виконані в той самий день"]};
-const PL_IY={fokSelf:"Менше часу в Instagram і YouTube — вищий бал",fokHold:"Скільки днів поспіль ти тримався нижче свого середнього (IG+YT)"};
+const PL_IY={fokSelf:"Менше часу в застосунках з позначкою „Гравець“ — вищий бал",fokHold:"Скільки днів поспіль ти тримався нижче свого середнього"};
 const plNm=(id,nm)=>top5On()&&PL_T5[id]?PL_T5[id][0]:nm, plEx=(id,ex)=>top5On()&&PL_T5[id]?PL_T5[id][1]:siOn()&&PL_IY[id]?PL_IY[id]:ex;
 const PL_SID={}; PL_KEYS.forEach(k=>PL_SUBS.filter(s=>s[0]===k).forEach((s,i)=>PL_SID[s[1]]=k+(i+1)));
 function plMap(){ const s=S(); if(s.playerMap&&typeof s.playerMap==="object") return s.playerMap; if(hasGrid()&&!(s.cats||[]).length) return PL_DEFMAP; return {}; }
@@ -3563,7 +3588,10 @@ function plScore(F,scale,prevRaws,allRaws){
   PL_SUBS.forEach(([m,id,,type])=>{ const sid=PL_SID[id]; let v=F.active?F[id]:null; if(v==null){ s[m][sid]=null; return; }
     if(type==="P"){ s[m][sid]=plP(v); return; }
     r[sid]=v;
-    const iyF=(id==="fokSelf"||id==="fokHold")&&siOn(), rv=h=>h&&(!iyF||h.iy===1)?h[sid]:null;   // v51: еталон IG+YT — лише тижні з r.iy
+    const iyF=(id==="fokSelf"||id==="fokHold")&&siOn(), sig=iyF?siSig():"";
+    // v54: еталон — тижні з тим самим набором застосунків «Гравця» (r.ap); якщо таких <2 — усі тижні з r.iy (v51)
+    const byAp=iyF&&(allRaws||[]).filter(h=>h&&h.ap===sig&&h[sid]!=null).length>=2;
+    const rv=h=>h&&(!iyF||(byAp?h.ap===sig:h.iy===1))?h[sid]:null;
     const pr=(prevRaws||[]).map(rv), al=(allRaws||[]).map(rv).concat([type==="C"?v*scale:v]);
     if(type==="C"){ s[m][sid]=plClamp(99*v*scale/plRefs(id,pr,al)); return; }
     const base=plRefs(id,pr,al); s[m][sid]=base?plClamp(75-50*(v/base-1)):75; });
@@ -3592,7 +3620,7 @@ function closePlayerWeeks(){
     if(!P.hist[wk]){
       const keys=Object.keys(P.hist).filter(k=>k<wk).sort(), raws=keys.map(k=>P.hist[k].r||{});
       const sc=plScore(plFacts(plWeekDays(mon)),1,raws,raws), R=plRoll(sc.s);
-      if(siOn()) sc.r.iy=1;   // v51: тиждень закрито з джерелом IG+YT
+      if(siOn()){ sc.r.iy=1; sc.r.ap=siSig(); }   // v51: джерело — застосунки; v54: r.ap — які саме рахувались у Гравці
       P.hist[wk]={s:R.s,r:sc.r,m:R.m,o:R.o}; changed=true;
     }
     mon=plAddDays(mon,7);
@@ -4117,10 +4145,23 @@ function smAvg(d){ let s=0,n=0; for(let k=1;k<=28;k++){ const x=new Date(d); x.s
 const siOn=()=>!isDiary();
 const siDay=d=>dayData(isoWeek(d),(d.getDay()+6)%7);
 const siNum=v=>typeof v==="number"&&isFinite(v)&&v>=0?v:null;
-const siGet=(dd,k)=>siNum(dd[k]);
-const iyDD=dd=>{ const a=siGet(dd,"ig"), b=siGet(dd,"yt"); return a==null&&b==null?null:(a||0)+(b||0); };
-const iyOn=d=>iyDD(siDay(d));
-const siHas=dd=>siGet(dd,"ig")!=null||siGet(dd,"yt")!=null;
+/* v54: «Мої застосунки» — settings.apps=[{id,n,c,pl,on}] (без поля — стандартний список); значення дня — days[i][id] */
+const SI_DEF=[{id:"ig",n:"Instagram",c:"#B46FD8",pl:false,on:true},{id:"yt",n:"YouTube",c:"#D86A6A",pl:true,on:true}];
+const SI_COLORS=["#B46FD8","#D86A6A","#3FA7D6","#5DCAA5","#E2B93B","#C2557A"], SI_MAX=5;
+const SI_SYN={ig:["instagram","інстаграм","ig"],yt:["youtube","ютуб","yt"]};
+function siApps(){ const a=S().apps; return Array.isArray(a)&&a.some(x=>x&&x.id)?a.filter(x=>x&&x.id):SI_DEF; }
+const siActive=()=>siApps().filter(a=>a.on!==false).slice(0,SI_MAX);
+const siOrder=()=>siApps().filter(a=>a.on!==false).concat(siApps().filter(a=>a.on===false));   // архівні в кінці
+const siVal=(dd,id)=>siNum((dd||{})[id]);
+const siGet=siVal;
+const plApps=()=>siApps().filter(a=>a.pl);
+const siSig=()=>plApps().map(a=>a.id).sort().join(",");
+function plDD(dd){ let s_=0, any=false; plApps().forEach(a=>{ const v=siVal(dd,a.id); if(v!=null){ any=true; s_+=v; } }); return any?s_:null; }
+const plOn=d=>plDD(siDay(d));
+const iyDD=plDD, iyOn=plOn;   // сумісність з v51–v53
+const siHas=dd=>siApps().some(a=>siVal(dd,a.id)!=null);
+function siAllDD(dd){ let s_=0, any=false; siApps().forEach(a=>{ const v=siVal(dd,a.id); if(v!=null){ any=true; s_+=v; } }); return any?s_:null; }
+function siEnsure(){ const st=state.settings; if(!Array.isArray(st.apps)||!st.apps.some(x=>x&&x.id)) st.apps=JSON.parse(JSON.stringify(SI_DEF)); return st.apps; }
 // середнє за 28 днів до дня по днях, де значення є (0 теж день з даними)
 function siAvg(d,fn){ let s=0,n=0; for(let k=1;k<=28;k++){ const x=new Date(d); x.setDate(x.getDate()-k); const v=fn(x); if(v!=null){ s+=v; n++; } } return {avg:n?s/n:null,n}; }
 function cmpSet(el,v,a){
@@ -4131,33 +4172,94 @@ function cmpSet(el,v,a){
   else { el.className="smcmp up"; el.textContent="▲ "+fmtMin(diff)+" більше за твоє середнє"; }
 }
 // «Екранний час: Instagram 25 хв · YouTube 40 хв · загалом 1 год 35 хв» (null, якщо ig/yt немає)
-function siLine(dd,totLbl){ if(!siOn()||!siHas(dd)) return null; const p=[], a=siGet(dd,"ig"), b=siGet(dd,"yt");
-  if(a!=null) p.push("Instagram "+fmtMin(a)); if(b!=null) p.push("YouTube "+fmtMin(b)); if(dd.sm>0) p.push(totLbl+" "+fmtMin(dd.sm));
+function siLine(dd,totLbl){ if(!siOn()||!siHas(dd)) return null; const p=[];
+  siOrder().forEach(a=>{ const v=siVal(dd,a.id); if(v!=null) p.push(a.n+" "+fmtMin(v)); }); if(dd.sm>0) p.push(totLbl+" "+fmtMin(dd.sm));
   return "Екранний час: "+p.join(" · "); }
 function siSelDate(){ const d=new Date(weekStart); d.setDate(d.getDate()+selDay); return d; }
+function siRenderRows(dd){
+  const box=$("siRows"); if(!box) return; box.innerHTML="";
+  const act=siActive(); $("siCnt").textContent=act.length+" з "+SI_MAX;
+  act.forEach(a=>{ const r=document.createElement("div"); r.className="si-row"; r.dataset.id=a.id;
+    const nm=document.createElement("span"); nm.className="si-nm"; const dt=document.createElement("i"); dt.className="si-dot"; dt.style.background=a.c; nm.appendChild(dt);
+    nm.appendChild(document.createTextNode(a.n)); if(a.pl){ const b=document.createElement("span"); b.className="si-pl"; b.textContent="Гравець"; nm.appendChild(b); } r.appendChild(nm);
+    const sm=document.createElement("span"); sm.className="smin";
+    const inp=document.createElement("input"); inp.type="number"; inp.inputMode="numeric"; inp.min="0"; inp.max="1440"; inp.step="1"; inp.placeholder="хв"; inp.className="si-in"; inp.setAttribute("aria-label",a.n+", хвилин");
+    const v=siVal(dd,a.id); inp.value=v==null?"":String(v); inp.oninput=()=>siInput(a.id,inp); sm.appendChild(inp);
+    const u=document.createElement("span"); u.className="smu"; u.textContent="хв"; sm.appendChild(u);
+    const cv=document.createElement("span"); cv.className="si-conv"; sm.appendChild(cv);
+    const z=document.createElement("button"); z.type="button"; z.className="si-z"; z.title="Сьогодні не заходив"; z.textContent="0"; z.onclick=()=>{ if(inp.value==="0") return; inp.value="0"; siInput(a.id,inp); }; sm.appendChild(z);
+    r.appendChild(sm); const cm=document.createElement("span"); cm.className="smcmp"; cm.hidden=true; r.appendChild(cm); box.appendChild(r); });
+  siAddUI($("siAdd"),"j");
+}
 function siRefresh(){
   if(!siOn()) return;
   const dd=dayData(wk(),selDay), d=siSelDate();
-  ["ig","yt"].forEach(k=>{ const v=siGet(dd,k);
-    $(k+"Conv").textContent=v!=null&&v>=60?"= "+fmtMin(v):"";
-    $(k+"Z").classList.toggle("on",v===0);
-    cmpSet($(k+"Cmp"),v,siAvg(d,x=>siGet(siDay(x),k))); });
-  const iy=iyDD(dd), sum=$("siSum"); sum.innerHTML="";
-  const isT=wk()===isoWeek(new Date())&&selDay===todayIdx();
-  sum.appendChild(document.createTextNode("IG + YT "+(isT?"сьогодні":"за день")+": "));
-  if(iy==null){ sum.appendChild(document.createTextNode("ще не записано")); return; }
-  const b1=document.createElement("b"); b1.textContent=fmtMin(iy); sum.appendChild(b1);
-  if(dd.sm>0){ sum.appendChild(document.createTextNode(" · соцмережі загалом: ")); const b2=document.createElement("b"); b2.textContent=fmtMin(dd.sm); sum.appendChild(b2); }
+  document.querySelectorAll("#siRows .si-row").forEach(r=>{ const id=r.dataset.id, v=siVal(dd,id);
+    r.querySelector(".si-conv").textContent=v!=null&&v>=60?"= "+fmtMin(v):"";
+    r.querySelector(".si-z").classList.toggle("on",v===0);
+    cmpSet(r.querySelector(".smcmp"),v,siAvg(d,x=>siVal(siDay(x),id))); });
+  const sum=$("siSum"); sum.innerHTML=""; const isT=wk()===isoWeek(new Date())&&selDay===todayIdx();
+  const pv=plApps().length?plDD(dd):null, av=siAllDD(dd);
+  if(pv==null&&av==null){ sum.textContent=isT?"Сьогодні ще не записано":"За цей день ще не записано"; return; }
+  const add=(t,v)=>{ if(sum.childNodes.length) sum.appendChild(document.createTextNode(" · ")); sum.appendChild(document.createTextNode(t)); const b=document.createElement("b"); b.textContent=fmtMin(v); sum.appendChild(b); };
+  if(pv!=null) add("Разом у Гравці "+(isT?"сьогодні":"за день")+": ",pv);
+  if(av!=null) add("усі застосунки: ",av);
 }
-function siInput(k){
-  const el=$(k+"M"), w=wk(), wn=state.weekNotes[w]=state.weekNotes[w]||{}; wn.days=wn.days||{};
+function siInput(id,el){
+  const w=wk(), wn=state.weekNotes[w]=state.weekNotes[w]||{}; wn.days=wn.days||{};
   const d=wn.days[selDay]=wn.days[selDay]||{};
-  if(el.value===""){ delete d[k]; }
-  else { let n=parseInt(el.value,10); if(!isFinite(n)||n<0){ n=0; el.value="0"; } if(n>1440){ n=1440; el.value="1440"; } d[k]=n; }
+  if(el.value===""){ delete d[id]; }
+  else { let n=parseInt(el.value,10); if(!isFinite(n)||n<0){ n=0; el.value="0"; } if(n>1440){ n=1440; el.value="1440"; } d[id]=n; }
   if(!Object.keys(d).length) delete wn.days[selDay];
   save(); siRefresh(); renderWeekJournal();
 }
-function siZero(k){ const el=$(k+"M"); if(el.value==="0") return; el.value="0"; siInput(k); }
+/* додавання / порядок / архів застосунків (журнал і ⚙️) */
+let siForm=null;   // "j" | "s" — де відкрита форма
+function siAdd(n,c,pl){ n=String(n||"").trim().slice(0,20); if(!n) return "Вкажи назву";
+  const all=siApps(), dup=all.find(a=>a.n.toLowerCase()===n.toLowerCase());
+  if(dup) return dup.on===false?{restore:dup.id}:"Такий застосунок уже є";
+  if(siActive().length>=SI_MAX) return "Активних уже "+SI_MAX+" — архівуй один";
+  const L=siEnsure(); L.push({id:"ap_"+Date.now().toString(36),n,c:c||SI_COLORS[0],pl:!!pl,on:true}); save(); return null; }
+function siRestore(id){ if(siApps().filter(a=>a.on!==false).length>=SI_MAX){ showStatus("Спершу архівуй інший"); return false; } const L=siEnsure(), a=L.find(x=>x.id===id); if(!a) return false; a.on=true; save(); return true; }
+function siArchive(id){ const L=siEnsure(), a=L.find(x=>x.id===id); if(!a) return; a.on=false; save(); }
+function siUp(id){ const L=siEnsure(), i=L.findIndex(x=>x.id===id); if(i>0){ const t=L[i-1]; L[i-1]=L[i]; L[i]=t; save(); } }
+function siSetPl(id,v){ const L=siEnsure(), a=L.find(x=>x.id===id); if(!a) return; a.pl=!!v; save(); }
+function siAfter(){ render(); if($("settings")&&!$("settings").hidden) renderSettings(); }
+function siAddUI(box,where){
+  if(!box) return; box.innerHTML="";
+  if(siActive().length>=SI_MAX&&siForm!==where) return;
+  if(siForm!==where){ const b=document.createElement("button"); b.type="button"; b.className="si-addb"; b.textContent="＋ Додати застосунок (до "+SI_MAX+")"; b.onclick=()=>{ siForm=where; siAddUI(box,where); const f=box.querySelector("input"); if(f) f.focus(); }; box.appendChild(b); return; }
+  const f=document.createElement("div"); f.className="si-form";
+  const inp=document.createElement("input"); inp.className="si-fn"; inp.maxLength=20; inp.placeholder="Назва, напр. TikTok"; inp.setAttribute("aria-label","Назва застосунку"); f.appendChild(inp);
+  const used=siApps().map(a=>a.c); let col=SI_COLORS.find(c=>!used.includes(c))||SI_COLORS[0];
+  const cr=document.createElement("div"); cr.className="si-cols"; cr.appendChild(document.createTextNode("Колір: "));
+  SI_COLORS.forEach(c=>{ const b=document.createElement("button"); b.type="button"; b.className="si-col"+(c===col?" on":""); b.style.background=c; b.setAttribute("aria-label","Колір "+c); b.onclick=()=>{ col=c; cr.querySelectorAll(".si-col").forEach(x=>x.classList.toggle("on",x===b)); }; cr.appendChild(b); });
+  f.appendChild(cr);
+  const lb=document.createElement("label"); lb.className="si-plc"; const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=true; lb.appendChild(cb); lb.appendChild(document.createTextNode(" рахувати в Гравці («Самоконтроль»)")); f.appendChild(lb);
+  const msg=document.createElement("div"); msg.className="si-msg"; msg.hidden=true; f.appendChild(msg);
+  const br=document.createElement("div"); br.className="si-fb";
+  const ok=document.createElement("button"); ok.type="button"; ok.className="si-ok"; ok.textContent="Додати";
+  ok.onclick=()=>{ const r=siAdd(inp.value,col,cb.checked);
+    if(r===null){ siForm=null; siAfter(); showStatus("Застосунок додано"); return; }
+    msg.hidden=false; msg.innerHTML="";
+    if(typeof r==="object"&&r.restore){ msg.appendChild(document.createTextNode("Такий застосунок є в архіві. ")); const rb=document.createElement("button"); rb.type="button"; rb.className="linkbtn"; rb.textContent="Повернути"; rb.onclick=()=>{ if(siRestore(r.restore)){ siForm=null; siAfter(); } }; msg.appendChild(rb); }
+    else msg.textContent=r; };
+  const cn=document.createElement("button"); cn.type="button"; cn.className="linkbtn"; cn.textContent="скасувати"; cn.onclick=()=>{ siForm=null; siAddUI(box,where); };
+  br.appendChild(ok); br.appendChild(cn); f.appendChild(br); box.appendChild(f);
+  inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); ok.click(); } };
+}
+function siSettings(box){
+  box.innerHTML=""; const all=siApps(), act=all.filter(a=>a.on!==false).length;
+  if(act>SI_MAX){ const w=document.createElement("div"); w.className="si-msg"; w.textContent="Активних "+act+" з "+SI_MAX+" — архівуй один"; box.appendChild(w); }
+  all.forEach((a,i)=>{ const r=document.createElement("div"); r.className="si-srow"+(a.on===false?" arch":""); r.dataset.id=a.id;
+    const nm=document.createElement("span"); nm.className="si-nm"; const dt=document.createElement("i"); dt.className="si-dot"; dt.style.background=a.c; nm.appendChild(dt); nm.appendChild(document.createTextNode(a.n+(a.on===false?" · архів":""))); r.appendChild(nm);
+    const lb=document.createElement("label"); lb.className="si-plc"; const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!a.pl; cb.onchange=()=>{ siSetPl(a.id,cb.checked); siAfter(); }; lb.appendChild(cb); lb.appendChild(document.createTextNode(" Гравець")); r.appendChild(lb);
+    const up=document.createElement("button"); up.type="button"; up.className="xbtn si-up"; up.textContent="↑"; up.title="Вище"; up.setAttribute("aria-label","Вище: "+a.n); up.disabled=i===0; up.onclick=()=>{ siUp(a.id); siAfter(); }; r.appendChild(up);
+    const ar=document.createElement("button"); ar.type="button"; ar.className="xbtn si-ar"; ar.textContent=a.on===false?"Повернути":"Архівувати"; ar.onclick=()=>{ if(a.on===false){ if(!siRestore(a.id)) return; } else siArchive(a.id); siAfter(); }; r.appendChild(ar);
+    box.appendChild(r); });
+  const ad=document.createElement("div"); ad.className="si-addw"; box.appendChild(ad); siAddUI(ad,"s");
+  const h=document.createElement("p"); h.className="hint"; h.textContent="Архівований застосунок зникає з журналу, але його дані лишаються в історії, звіті й аудиті."; box.appendChild(h);
+}
 function smCmp(){
   const el=$("smCmp"); const d=new Date(weekStart); d.setDate(d.getDate()+selDay);
   const v=dayData(wk(),selDay).sm||0, a=smAvg(d);
@@ -4192,8 +4294,8 @@ function renderJournal(){
   if(smShow()){ const v=dd.sm>0?dd.sm:0; $("smH").value=v?Math.floor(v/60):""; $("smM").value=v?v%60:""; smCmp(); }
   { const si=siOn(); $("smBox").classList.toggle("si",si);
     $("smLbl").textContent=si?"📱 Екранний час за день":"📱 Час у соцмережах";
-    $("smHint").textContent=si?"iPhone → Параметри → Екранний час → „Переглянути всі дії“ → застосунки за день. Кнопка «0» означає «не заходив»; порожнє поле означає «не записав».":"Дивись iPhone → Параметри → Екранний час → Соцмережі за день";
-    if(si){ ["ig","yt"].forEach(k=>{ const v=siGet(dd,k); $(k+"M").value=v==null?"":String(v); }); siRefresh(); } }
+    $("smHint").textContent=si?"iPhone → Параметри → Екранний час → «Переглянути всі дії» → застосунок. «0» — не заходив, порожньо — не записав.":"Дивись iPhone → Параметри → Екранний час → Соцмережі за день";
+    if(si){ siRenderRows(dd); siRefresh(); } }
   renderWeekJournal(); renderVoice();
 }
 function renderWeekJournal(){
@@ -4205,7 +4307,7 @@ function renderWeekJournal(){
     const t=document.createElement("b"); t.textContent=DAY_FULL[i]+", "+d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"}); el.appendChild(t);
     JFL().forEach(([k,label])=>{ if(!dd[k])return; const r=document.createElement("div"); r.textContent=label+": "; const sp=document.createElement("span"); sp.textContent=dd[k]; r.appendChild(sp); el.appendChild(r); });
     if(dd.learn){ const r=document.createElement("div"); r.textContent="Навчився: "; const sp=document.createElement("span"); sp.textContent=dd.learn; r.appendChild(sp); el.appendChild(r); }
-    const sl=siLine(dd,"загалом");
+    const sl=siLine(dd,"соцмережі загалом");
     if(sl){ const r=document.createElement("div"); r.textContent="Екранний час: "; const sp=document.createElement("span"); sp.textContent=sl.replace(/^Екранний час: /,""); r.appendChild(sp); el.appendChild(r); }
     else if(dd.sm>0){ const r=document.createElement("div"); r.textContent="Соцмережі: "; const sp=document.createElement("span"); sp.textContent=fmtMin(dd.sm); r.appendChild(sp); el.appendChild(r); }
     box.appendChild(el);
@@ -4229,8 +4331,6 @@ function smInput(){
   save(); smCmp(); siRefresh(); renderWeekJournal();
 }
 $("smH").oninput=smInput; $("smM").oninput=smInput;
-$("igM").oninput=()=>siInput("ig"); $("ytM").oninput=()=>siInput("yt");
-$("igZ").onclick=()=>siZero("ig"); $("ytZ").onclick=()=>siZero("yt");
 $("wFocus").oninput=e=>{const w=wk();state.weekNotes[w]=state.weekNotes[w]||{};state.weekNotes[w].focus=e.target.value;save();};
 $("prevW").onclick=()=>{weekStart.setDate(weekStart.getDate()-7);render();};
 $("nextW").onclick=()=>{weekStart.setDate(weekStart.getDate()+7);render();};
@@ -4307,16 +4407,12 @@ function buildReport(){
   L.push("Фокус наступного тижня: "+(wn.focus||"—"));
   if(siOn()){ const vals=(off,fn)=>{ const r=[]; for(let i=0;i<7;i++){ const d=new Date(weekStart); d.setDate(d.getDate()+i-off); const v=fn(d); if(v!=null) r.push(v); } return r; };
     const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length), sg=df=>(df<0?"−":df>0?"+":"±")+fmtMin(Math.abs(df));
-    const fIg=d=>siGet(siDay(d),"ig"), fYt=d=>siGet(siDay(d),"yt"), fSm=d=>smOn(d)||null;
-    const ig=vals(0,fIg), yt=vals(0,fYt), iy=vals(0,iyOn), sm=vals(0,fSm), piy=vals(7,iyOn), psm=vals(7,fSm);
-    if(iy.length||sm.length){ const P=[];
-      if(ig.length) P.push("Instagram середнє "+fmtMin(avg(ig))); if(yt.length) P.push("YouTube середнє "+fmtMin(avg(yt)));
-      if(iy.length) P.push("IG+YT середнє "+fmtMin(avg(iy))); if(sm.length) P.push("соцмережі загалом середнє "+fmtMin(avg(sm))+" (днів: "+sm.length+")");
-      const Q=[];
-      if(piy.length){ Q.push("IG+YT "+fmtMin(avg(piy))+(iy.length?" ("+sg(avg(iy)-avg(piy))+")":"")); } else if(psm.length) Q.push("IG/YT ще не розділено");
-      if(psm.length) Q.push("загалом "+fmtMin(avg(psm))+(sm.length?" ("+sg(avg(sm)-avg(psm))+")":""));
-      if(Q.length) P.push("минулий тиждень: "+Q.join(", "));
-      L.push("Екранний час"+(iy.length?" (днів з даними: "+iy.length+")":"")+": "+P.join(" · ")); } }
+    const fSm=d=>smOn(d)||null, has=vals(0,d=>siHas(siDay(d))?1:null), pv=vals(0,plOn), ppv=vals(7,plOn), sm=vals(0,fSm), P=[];
+    siOrder().forEach(a=>{ const v=vals(0,d=>siVal(siDay(d),a.id)); if(v.length) P.push(a.n+" середнє "+fmtMin(avg(v))); });
+    if(pv.length) P.push("у Гравці середнє "+fmtMin(avg(pv)));
+    if(sm.length) P.push("соцмережі загалом середнє "+fmtMin(avg(sm))+" (днів: "+sm.length+")");
+    if(ppv.length&&pv.length) P.push("минулий тиждень: у Гравці "+fmtMin(avg(ppv))+" ("+sg(avg(pv)-avg(ppv))+")");
+    if(P.length) L.push("Екранний час"+(has.length?" (днів з даними: "+has.length+")":"")+": "+P.join(" · ")); }
   else { const vals=off=>{ const r=[]; for(let i=0;i<7;i++){ const d=new Date(weekStart); d.setDate(d.getDate()+i-off); const v=smOn(d); if(v) r.push(v); } return r; };
     const cur=vals(0), prev=vals(7), avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
     if(cur.length){ const ca=Math.round(avg(cur)); let line="Соцмережі: середнє "+fmtMin(ca)+" на день (днів з даними: "+cur.length+")";
@@ -5478,20 +5574,20 @@ function tlSleepCard(){
   return c;
 }
 function tlScreenCard(){
-  const c=hxCard("📱 Екранний час","tl-c tl-scr","7 днів"), D=[];
-  for(let k=6;k>=0;k--){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-k); const dd=siDay(d); D.push({d,ig:siGet(dd,"ig"),yt:siGet(dd,"yt"),iy:iyDD(dd)}); }
-  const v=D.filter(x=>x.iy!=null);
-  if(!v.length){ c.appendChild(hxEl("div","hx-sub tl-sub","Записуй IG і YT у журналі")); return c; }
-  c.appendChild(hxEl("div","hx-sub tl-sub","IG + YT в середньому "+fmtMin(Math.round(v.reduce((a,x)=>a+x.iy,0)/v.length))));
-  const mx=Math.max(60,...v.map(x=>x.iy)), bars=hxEl("div","tl-bars");
-  D.forEach(x=>{ const b=hxEl("div","tl-b scr"); b.title=fmt(x.d)+": "+(x.iy==null?"немає даних":"Instagram "+(x.ig==null?"—":fmtMin(x.ig))+" · YouTube "+(x.yt==null?"—":fmtMin(x.yt)));
-    const st=hxEl("div","tl-stk"); if(x.iy) st.style.height=(x.iy/mx*100)+"%";
-    if(x.yt) { const y=hxEl("i","yt"); y.style.height=(x.yt/x.iy*100)+"%"; st.appendChild(y); }
-    if(x.ig) { const g=hxEl("i","ig"); g.style.height=(x.ig/x.iy*100)+"%"; st.appendChild(g); }
-    b.appendChild(st); if(x.iy===0) b.appendChild(hxEl("em","tl-zero","0"));
+  const c=hxCard("📱 Екранний час","tl-c tl-scr","7 днів"), D=[], apps=siOrder();
+  for(let k=6;k>=0;k--){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-k); const dd=siDay(d); D.push({d,dd,all:siAllDD(dd),pl:plDD(dd)}); }
+  if(!D.some(x=>x.all!=null)){ c.appendChild(hxEl("div","hx-sub tl-sub","Записуй екранний час у журналі")); return c; }
+  const pv=D.filter(x=>x.pl!=null);
+  c.appendChild(hxEl("div","hx-sub tl-sub",pv.length?"У Гравці в середньому "+fmtMin(Math.round(pv.reduce((a,x)=>a+x.pl,0)/pv.length)):"У Гравці — немає даних"));
+  const mx=Math.max(60,...D.map(x=>x.all||0)), bars=hxEl("div","tl-bars");
+  D.forEach(x=>{ const b=hxEl("div","tl-b scr");
+    b.title=fmt(x.d)+": "+(x.all==null?"немає даних":apps.filter(a=>siVal(x.dd,a.id)!=null).map(a=>a.n+" "+fmtMin(siVal(x.dd,a.id))).join(" · "));
+    const st=hxEl("div","tl-stk"); if(x.all) st.style.height=(x.all/mx*100)+"%";
+    apps.slice().reverse().forEach(a=>{ const v=siVal(x.dd,a.id); if(!v) return; const i=hxEl("i"); i.style.background=a.c; i.style.height=(v/x.all*100)+"%"; st.appendChild(i); });
+    b.appendChild(st); if(x.all===0) b.appendChild(hxEl("em","tl-zero","0"));
     b.appendChild(hxEl("span","",dayKey(x.d)===todayStr()?"сьог.":DAY_SHORT[(x.d.getDay()+6)%7])); bars.appendChild(b); });
   c.appendChild(bars);
-  const lg=hxEl("div","tl-lg"); [["ig","Instagram"],["yt","YouTube"]].forEach(([k,t])=>{ const s_=hxEl("span"); s_.appendChild(hxEl("i",k)); s_.appendChild(document.createTextNode(t)); lg.appendChild(s_); }); c.appendChild(lg);
+  const lg=hxEl("div","tl-lg"); apps.filter(a=>D.some(x=>siVal(x.dd,a.id)!=null)).forEach(a=>{ const s_=hxEl("span"); const i=hxEl("i"); i.style.background=a.c; s_.appendChild(i); s_.appendChild(document.createTextNode(a.n)); lg.appendChild(s_); }); c.appendChild(lg);
   return c;
 }
 /* лічильник днів: state.counter={label,days:{"YYYY-MM-DD":"y"|"n"}}; приватний — не йде у звіт, аудит, Гравця, активність */
@@ -5590,7 +5686,7 @@ function hlMax(alt){
   { const hm=v=>Math.floor(v/60)+":"+String(v%60).padStart(2,"0"), iv=iyOn(now), ia=siAvg(now,iyOn), smv=smOn(now); let ssub="немає даних";
     const cmp=iv!=null&&ia.n>=3;
     if(cmp){ const d=Math.round(iv-ia.avg); ssub=(d<=0?"▼ ":"▲ ")+Math.abs(d)+" хв"; } else if(iv!=null) ssub="сьогодні"; else if(smv) ssub="загалом "+hm(smv);
-    const smt=hxTile("IG + YT",iv!=null?hm(iv):"—",ssub); if(cmp) smt.querySelector(".mx-s").classList.add(iv<=ia.avg?"ok":"bad"); alt.appendChild(smt); }
+    const smt=hxTile("Екранний час",iv!=null?hm(iv):"—",ssub); if(cmp) smt.querySelector(".mx-s").classList.add(iv<=ia.avg?"ok":"bad"); alt.appendChild(smt); }
   let cd=0,ct=0; const w=isoWeek(now); PILLARS.forEach((P,p)=>P.a.forEach((a,i)=>{ if(isCore(p,i)){ ct++; if(isDone(p,i,w)) cd++; } }));
   alt.appendChild(hxTile("Ядро ★",ct?cd+"/"+ct:"—","🔥 серія "+hmStreaks().cur));
   // row 2 — plan + Top-5
@@ -5654,15 +5750,19 @@ function vjSm(v){ const s=v.toLowerCase().replace(/\./g," ").trim(); let m;
   return null; }
 // v51: хвилини для IG/YT/соцмереж: формати vjSm + «0», «25», «не заходив(ла)» → 0
 function vjMin(v){ const s=v.toLowerCase().replace(/[.!]+$/,"").trim(); if(/^не\s+заходи(в|ла)$/.test(s)) return 0; if(/^\d{1,4}$/.test(s)){ const n=+s; return n<=1440?n:null; } return vjSm(v); }
-const VJ_SI=/^(instagram|інстаграм|ig|youtube|ютуб|yt)(?![a-zа-яіїєґ])\s*(?::|$)/i;
-const VJ_SI_K=n=>/^(instagram|інстаграм|ig)$/i.test(n)?"ig":"yt";
+// v54: заголовок застосунку = назва будь-якого активного застосунку (+ синоніми ig/yt), лише «Назва:» або окремий рядок
+function vjApp(l){ const low=l.toLowerCase(), list=siOn()?siActive():SI_DEF, cand=[];
+  list.forEach(a=>[a.n.toLowerCase()].concat(SI_SYN[a.id]||[]).forEach(n=>cand.push([n,a.id])));
+  cand.sort((x,y)=>y[0].length-x[0].length);
+  for(const [n,id] of cand) if(low.startsWith(n)&&/^\s*(?::|$)/.test(low.slice(n.length))) return id;
+  return null; }
 function vjParse(text){
-  const R={date:null,dateRaw:null,f:{good:[],bad:[],next:[],learn:[],grat:[]},focus:[],sm:null,smBad:null,ig:null,yt:null,igBad:null,ytBad:null,siOff:false,warns:[],skipped:0,any:false,tooLong:false};
+  const R={date:null,dateRaw:null,f:{good:[],bad:[],next:[],learn:[],grat:[]},focus:[],sm:null,smBad:null,ap:{},apBad:{},smSkip:false,siOff:false,warns:[],skipped:0,any:false,tooLong:false};
   if(text.length>20000){ R.tooLong=true; return R; }
   let cur=null;
   const push=(k,v)=>{ v=v.replace(vjMarker,"").replace(/(\*\*|__)/g,"").trim(); if(!v||VJ_EMPTY.has(v.toLowerCase().replace(/[.!]+$/,""))) return;
-    if(k==="sm"){ if(R.sm!=null) return; const m=vjMin(v); if(m==null) R.smBad=v; else if(m>0) R.sm=m; return; }
-    if(k==="ig"||k==="yt"){ if(!siOn()){ R.siOff=true; return; } if(R[k]!=null) return; const m=vjMin(v); if(m==null) R[k+"Bad"]=v; else R[k]=m; return; }
+    if(k==="sm"){ if(siOn()){ R.smSkip=true; return; } if(R.sm!=null) return; const m=vjMin(v); if(m==null) R.smBad=v; else if(m>0) R.sm=m; return; }   // v54: у «Сітці» соцмережі загалом не пишуться
+    if(k.startsWith("app:")){ const id=k.slice(4); if(!siOn()){ R.siOff=true; return; } if(R.ap[id]!=null) return; const m=vjMin(v); if(m==null) R.apBad[id]=v; else R.ap[id]=m; return; }
     if(k==="focus") R.focus.push(v); else R.f[k].push(v); };
   text.split("\n").forEach(raw=>{
     const l0=vjMd(raw); if(!l0||/^```/.test(l0)) return;
@@ -5671,18 +5771,18 @@ function vjParse(text){
     const hm_=l.match(/^журнал(?![а-яіїєґ])\s*[·\-—–:.]*\s*(?:(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?)?/i);
     if(hm_&&!vjMarker.test(l)){ if(!R.dateRaw&&hm_[1]){ R.dateRaw=hm_[0]; let y=hm_[3]?+hm_[3]:new Date().getFullYear(); if(y<100) y+=2000;
         const d=new Date(y,+hm_[2]-1,+hm_[1]); if(d.getFullYear()===y&&d.getMonth()===+hm_[2]-1&&d.getDate()===+hm_[1]) R.date=d; } return; }
-    if(!vjMarker.test(l)){ const si=l.match(VJ_SI); if(si){ cur=VJ_SI_K(si[1]); if(!siOn()) R.siOff=true; const ci=l.indexOf(":"); if(ci>=0){ const rest=l.slice(ci+1).trim(); if(rest) push(cur,rest); } return; } }
+    if(!vjMarker.test(l)){ const aid=vjApp(l); if(aid){ cur="app:"+aid; if(!siOn()) R.siOff=true; const ci=l.indexOf(":"); if(ci>=0){ const rest=l.slice(ci+1).trim(); if(rest) push(cur,rest); } return; } }
     if(!vjMarker.test(l)){ const low=l.toLowerCase(); const s=VJ_SECT.find(([n])=>low.startsWith(n));
       if(s){ cur=s[1]; const ci=l.indexOf(":"); if(ci>=0){ const rest=l.slice(ci+1).trim(); if(rest) push(cur,rest); } return; } }
     if(!cur){ R.skipped++; return; }
     push(cur,l);
   });
-  R.any=Object.values(R.f).some(a=>a.length)||R.focus.length>0||R.sm!=null||R.ig!=null||R.yt!=null;
+  R.any=Object.values(R.f).some(a=>a.length)||R.focus.length>0||R.sm!=null||Object.keys(R.ap).length>0;
   if(R.skipped) R.warns.push("Пропущено "+R.skipped+" "+pl(R.skipped,"рядок","рядки","рядків")+" поза розділами");
   if(R.smBad) R.warns.push("Соцмережі: не зрозумів «"+R.smBad+"» — поле не змінено");
-  if(R.igBad) R.warns.push("Instagram: не зрозумів «"+R.igBad+"» — поле не змінено");
-  if(R.ytBad) R.warns.push("YouTube: не зрозумів «"+R.ytBad+"» — поле не змінено");
-  if(R.siOff) R.warns.push("Instagram/YouTube — лише в режимі „Сітка“");
+  Object.keys(R.apBad).forEach(id=>{ const a=siApps().find(x=>x.id===id); R.warns.push((a?a.n:id)+": не зрозумів «"+R.apBad[id]+"» — поле не змінено"); });
+  if(R.smSkip) R.warns.push("Соцмережі загалом більше не записуються — пропущено");
+  if(R.siOff) R.warns.push("Екранний час застосунків — лише в режимі „Сітка“");
   return R;
 }
 function vjTarget(R){
@@ -5706,14 +5806,13 @@ function vjPreview(){
   const chip=(lbl,val)=>{ const c=document.createElement("span"); c.className="vj-chip"; c.textContent=lbl+" "; const b=document.createElement("b"); b.textContent=val; c.appendChild(b); pv.appendChild(c); };
   Object.keys(VJ_LBL).forEach(k=>{ if(R.f[k].length) chip(VJ_LBL[k],"+"+R.f[k].length); });
   const hm=v=>Math.floor(v/60)+":"+String(v%60).padStart(2,"0");
-  if(R.ig!=null) chip("Instagram",hm(R.ig)); if(R.yt!=null) chip("YouTube",hm(R.yt));
+  siOrder().forEach(a=>{ if(R.ap[a.id]!=null) chip(a.n,hm(R.ap[a.id])); });
   if(R.sm!=null) chip("Соцмережі",hm(R.sm));
   if(R.focus.length) chip("Фокус тижня","+"+R.focus.length);
   const T=vjTarget(R), sameW=T.w===wk();
   dl.textContent=R.any||ta.value.trim()?"День: "+DAY_FULL[T.i].toLowerCase()+", "+T.d.toLocaleDateString("uk-UA",sameW?{day:"numeric",month:"long"}:{day:"numeric",month:"long",year:"numeric"})+(T.note?" · "+T.note:""):"";
   const ex=dayData(T.w,T.i); const W=R.warns.slice();
-  if(R.ig!=null&&siGet(ex,"ig")!=null) W.push("Instagram вже записано ("+fmtMin(ex.ig)+") — залишено");
-  if(R.yt!=null&&siGet(ex,"yt")!=null) W.push("YouTube вже записано ("+fmtMin(ex.yt)+") — залишено");
+  siOrder().forEach(a=>{ if(R.ap[a.id]!=null&&siVal(ex,a.id)!=null) W.push(a.n+" вже записано ("+fmtMin(ex[a.id])+") — залишено"); });
   if(R.sm!=null&&ex.sm>0) W.push("Соцмережі вже записано ("+fmtMin(ex.sm)+") — залишено");
   W.forEach(t=>{ const x=document.createElement("div"); x.textContent=t; wr.appendChild(x); });
   return R;
@@ -5724,7 +5823,7 @@ function vjApply(replace){
   if(R.tooLong){ er.hidden=false; er.textContent="Задовгий текст"; return; }
   if(!R.any){ er.hidden=false; er.textContent="Не знайшов розділів журналу. Встав блок, що починається з „ЖУРНАЛ · дата“"; return; }
   const T=vjTarget(R);
-  const nFields=Object.values(R.f).filter(a=>a.length).length+(R.sm!=null?1:0)+(R.ig!=null?1:0)+(R.yt!=null?1:0)+(R.focus.length?1:0);
+  const nFields=Object.values(R.f).filter(a=>a.length).length+(R.sm!=null?1:0)+Object.keys(R.ap).length+(R.focus.length?1:0);
   if(replace&&!vjConfirm){ vjConfirm=true; const c=box.querySelector(".vj-conf"); c.hidden=false; c.querySelector("span").textContent="Замінити "+nFields+" "+pl(nFields,"поле","поля","полів")+" дня?"; return; }
   const wn=state.weekNotes[T.w]=state.weekNotes[T.w]||{}; wn.days=wn.days||{}; const d=wn.days[T.i]=wn.days[T.i]||{};
   let n=0;
@@ -5732,7 +5831,7 @@ function vjApply(replace){
   Object.keys(R.f).forEach(k=>{ const it=R.f[k]; if(!it.length) return;
     if(replace){ d[k]=it.join("\n"); n+=it.length; } else { const v=merge(d[k],it); if(v) d[k]=v; } });
   if(R.sm!=null){ if(replace||!(d.sm>0)){ d.sm=R.sm; n++; } }
-  ["ig","yt"].forEach(k=>{ if(R[k]!=null&&(replace||siGet(d,k)==null)){ d[k]=R[k]; n++; } });
+  Object.keys(R.ap).forEach(k=>{ if(replace||siVal(d,k)==null){ d[k]=R.ap[k]; n++; } });
   if(R.focus.length){ if(replace){ wn.focus=R.focus.join("\n"); n+=R.focus.length; } else { const v=merge(wn.focus,R.focus); if(v) wn.focus=v; } }
   Object.keys(d).forEach(k=>{ if(d[k]===""||d[k]==null) delete d[k]; });
   save();
