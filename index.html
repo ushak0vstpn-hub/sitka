@@ -306,6 +306,23 @@ details summary{cursor:pointer;font-weight:600;margin-top:12px}
 .dur.quick{background:color-mix(in srgb,#2F8A78 18%,var(--sheet));border-color:transparent;color:var(--ink)}
 .rt-bar{height:6px;background:var(--grid);border-radius:999px;overflow:hidden;margin-bottom:6px}
 .rt-bar i{display:block;height:100%;width:0;background:#2F8A78;transition:width .3s}
+/* v56: рутина заднім числом */
+.rt-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.rt-days button{position:relative;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 13px/1.15 var(--fb);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:4px 2px}
+.rt-days button small{font-weight:400;font-size:11px}
+.rt-days button.on{background:#2a2512;border-color:#5b4f20;color:#E2B93B}
+.rt-days .dot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#C0413A}
+.rt-past{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#2a2512;border:1px solid #5b4f20;color:#F2E6B8;font-size:13px;border-radius:10px;padding:6px 10px;margin-bottom:8px}
+.rt-past button{background:none;border:0;color:#E2B93B;font:600 13px var(--fb);cursor:pointer;white-space:nowrap}
+.rt-night{display:flex;align-items:center;gap:8px;background:#1d2633;border:1px dashed #5b4f20;color:#E6ECF1;border-radius:10px;padding:6px 10px;font-size:13px;margin:0 0 8px}
+.rt-night .rn-t{flex:1;min-width:0}
+.rt-night .rn-go{min-height:34px;border-radius:8px;border:1px solid #5b4f20;background:#2a2512;color:#E2B93B;font:600 13px var(--fb);padding:0 10px;cursor:pointer;white-space:nowrap}
+.rt-night .rn-x{border:0;background:none;color:#8FA3B5;font-size:18px;cursor:pointer;width:28px}
+#rtCard.past .rt-bar i{background:#E2B93B}
+#rtCard.past .rt-row.done .rc{background:#6B5A1E;border-color:#E2B93B;color:#FFF3C4}
+.rt-row .rc.dash{border-style:dashed}
+.rt-link{font-size:12px;color:#E2B93B;background:none;border:0;cursor:pointer;white-space:nowrap;padding:4px}
+.rt-pnote{font-size:12px;color:var(--muted);margin-top:6px}
 .rt-row{display:flex;align-items:center;gap:10px;padding:7px 0}
 .rt-row .rc{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid #2F8A78;background:transparent;cursor:pointer;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
 .rt-row.done .rc{background:#2F8A78}
@@ -1358,9 +1375,13 @@ div.tl-b{cursor:default}
   <section class="card today-l" id="todayList" hidden aria-label="Задачі за днями"></section>
   <div class="now" id="nowPanel">
     <section class="now-card rt-card" id="rtCard">
-      <div class="now-h"><span>Рутина сьогодні</span><b id="rtCount"></b></div>
+      <div class="now-h"><span id="rtTitle">Рутина сьогодні</span><b id="rtCount"></b></div>
+      <div class="rt-night" id="rtNight" hidden></div>
+      <div class="rt-days" id="rtDays" hidden role="group" aria-label="День рутини"></div>
+      <div class="rt-past" id="rtPast" hidden></div>
       <div class="rt-bar"><i id="rtBar"></i></div>
       <div id="rtList"></div>
+      <div class="rt-pnote" id="rtPNote" hidden>Відмітити можна за вчора й позавчора.</div>
       <div class="rt-foot"><span>Скидається щоранку</span><button class="linkbtn" id="rtEdit">редагувати</button></div>
       <div class="rtc" id="rtChart" hidden></div>
     </section>
@@ -1651,10 +1672,12 @@ const wk=()=>isoWeek(weekStart);
 
 /* ---------- state ---------- */
 function ensureRoutine(){ if(!state.routine||!Array.isArray(state.routine.items)) state.routine={items:[],log:(state.routine&&state.routine.log)||{},water:{},v:2}; state.routine.log=state.routine.log||{}; }
-const APP_VERSION=55, APP_DATE="29.11.2026";
+const APP_VERSION=56, APP_DATE="10.12.2026";
 const SCHEMA=5;
 /* what's new: "for" = all | grid | diary */
 const CHANGELOG=[
+ {v:56,date:"10.12.2026",items:[
+   {t:"Рутина: пропустив відмітки ввечері? Тапни „вчора“ чи „позавчора“ над списком і відміть — серія 🔥 повернеться. Після півночі сайт сам підкаже.",for:"grid"}]},
  {v:55,date:"29.11.2026",items:[
    {t:"🎲 Коли нудно: у „Ідеях“ — твій список дрібниць і кнопка „Підкинь щось“; з головної — „🎲 Нудно?“ біля „Мій день“. Список можна вставити блоком, зроблене видно в аудиті.",for:"grid"}]},
  {v:54,date:"29.11.2026",items:[
@@ -3111,15 +3134,62 @@ function rtStreak(id){
   const d=new Date(); if(!rtDone(id,dayKey(d))) d.setDate(d.getDate()-1);
   let n=0; while(rtDone(id,dayKey(d))&&n<999){n++;d.setDate(d.getDate()-1);} return n;
 }
+/* v56: рутина заднім числом (лише «Сітка»): rtOff 0|1|2 — сьогодні / вчора / позавчора; не зберігається */
+let rtOff=0;
+const rtDate=off=>{ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-off); return d; };
+const rtKey=()=>dayKey(rtDate(isDiary()?0:rtOff));
+// «ручні» пункти (без type + вода), що того дня не виконані — для червоної крапки й нічної підказки
+function rtMissManual(k){ return (state.routine.items||[]).some(it=>{ if(it.since&&it.since>k) return false; if(!it.type) return !rtDone(it.id,k); if(it.type==="water") return waterMl(k)<(it.goal||2000); return false; }); }
+function rtSetOff(o){ rtOff=Math.max(0,Math.min(2,o)); if(rtOff) rtEditing=false; renderRoutine(); }
+function rtRenderDays(){
+  const on=!isDiary(), days=$("rtDays"), past=$("rtPast"), night=$("rtNight"), note=$("rtPNote"); if(!days) return;
+  if(!on){ rtOff=0; days.hidden=true; past.hidden=true; night.hidden=true; note.hidden=true; $("rtCard").classList.remove("past"); return; }
+  days.hidden=false; days.innerHTML="";
+  [2,1,0].forEach(o=>{ const d=rtDate(o), k=dayKey(d), b=document.createElement("button"); b.type="button"; b.className=o===rtOff?"on":""; b.setAttribute("aria-pressed",o===rtOff);
+    const t=o===0?"Сьогодні":DAY_SHORT[(d.getDay()+6)%7]+" "+String(d.getDate()).padStart(2,"0"), sb=o===0?DAY_SHORT[(d.getDay()+6)%7].toLowerCase()+" "+String(d.getDate()).padStart(2,"0"):o===1?"вчора":DAY_FULL[(d.getDay()+6)%7].toLowerCase();
+    b.appendChild(document.createTextNode(t)); const sm=document.createElement("small"); sm.textContent=sb; b.appendChild(sm);
+    if(o&&rtMissManual(k)){ const dt=document.createElement("i"); dt.className="dot"; dt.setAttribute("aria-hidden","true"); b.appendChild(dt); b.setAttribute("aria-label",t+" — є невідмічені пункти"); }
+    b.dataset.off=o; b.onclick=()=>rtSetOff(o); days.appendChild(b); });
+  const d=rtDate(rtOff), lbl=d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"});
+  past.hidden=!rtOff; past.innerHTML="";
+  if(rtOff){ past.appendChild(document.createTextNode("Відмічаєш за "+lbl)); const bk=document.createElement("button"); bk.type="button"; bk.textContent="← Сьогодні"; bk.onclick=()=>rtSetOff(0); past.appendChild(bk); }
+  note.hidden=!rtOff; $("rtCard").classList.toggle("past",!!rtOff);
+  // нічна підказка 00:00–03:59
+  let hide=false; try{ hide=localStorage.getItem("sitka9x9-rtnight")===todayStr(); }catch(e){}
+  const y=rtDate(1), show=!rtOff&&new Date().getHours()<4&&!hide&&rtMissManual(dayKey(y));
+  night.hidden=!show; night.innerHTML="";
+  if(show){ const tx=document.createElement("span"); tx.className="rn-t"; tx.textContent="🌙 ще "+DAY_FULL[(y.getDay()+6)%7].toLowerCase()+"? Відміть пропущене за "+y.toLocaleDateString("uk-UA",{day:"numeric",month:"long"}); night.appendChild(tx);
+    const g=document.createElement("button"); g.type="button"; g.className="rn-go"; g.textContent="За вчора"; g.onclick=()=>rtSetOff(1); night.appendChild(g);
+    const x=document.createElement("button"); x.type="button"; x.className="rn-x"; x.textContent="×"; x.setAttribute("aria-label","Сховати до наступної ночі"); x.onclick=()=>{ try{ localStorage.setItem("sitka9x9-rtnight",todayStr()); }catch(e){} rtRenderDays(); }; night.appendChild(x); }
+}
+function rtPastAuto(list,it,k,kind){   // автоматичний пункт минулого дня: лише перегляд
+  const r=document.createElement("div"); const done=kind==="sleep"?sleepDone(k):rtDone(it.id,k), st=rtStreak(kind==="sleep"?"sleep":it.id);
+  let sub="", link=null;
+  if(kind==="sleep"){ sub="рахується з «Ліг / Встав»"; link=["сон →",()=>{ if(homeMode()==="timeline"&&sleepOn()){ tlSlOff=0; tlSlSel=k; renderHomeAlt(); const c=document.querySelector(".tl-sleep2"); if(c) c.scrollIntoView({behavior:"smooth",block:"center"}); } else { rtOff=0; sleepOpen=true; renderRoutine(); } }]; }
+  else if(it.type==="journal"){ sub="рахується сам: "+jFilled(k)+" з 4 поля"; link=["журнал →",()=>{ const d=new Date(k+"T00:00"); weekStart=mondayOf(d); showView("grid"); render(); selWeek=wk(); selDay=(d.getDay()+6)%7; renderJournal(); const jc=$("journalCard"); if(jc) jc.scrollIntoView({behavior:"smooth",block:"start"}); }]; }
+  else sub="рахується з Топ-5 цього дня";
+  r.className="rt-row auto"+(done?" done":"");
+  r.innerHTML='<span class="rc ro dash" aria-hidden="true">'+(done?"✓":"")+'</span><div class="rw"><span class="rn"></span><div class="rsub"></div></div><span class="rs"'+(st?rtStA(st):"")+'>'+(st?rtSt(st):"")+'</span>';
+  r.querySelector(".rn").textContent=kind==="sleep"?"Сон":rtName(it); r.querySelector(".rsub").textContent=sub;
+  if(link){ const a=document.createElement("button"); a.type="button"; a.className="rt-link"; a.textContent=link[0]; a.onclick=e=>{ e.stopPropagation(); link[1](); }; r.appendChild(a); }
+  r.setAttribute("aria-label",r.querySelector(".rn").textContent+": "+(done?"виконано":"ще ні")+" (автоматично)");
+  list.appendChild(r);
+}
 function renderRoutine(){
   ensureRoutine(); renderedDay=todayStr();
-  const k=todayStr(), items=state.routine.items, list=$("rtList"); list.innerHTML="";
-  const sl=sleepOn(), total=items.length+(sl?1:0);
-  const doneN=items.filter(it=>rtDone(it.id,k)).length+(sl&&sleepDone(k)?1:0);
+  rtRenderDays();
+  const k=rtKey(), past=k!==todayStr(), items=state.routine.items, list=$("rtList"); list.innerHTML="";
+  const sl=sleepOn();
+  let total=items.length+(sl?1:0), doneN=items.filter(it=>rtDone(it.id,k)).length+(sl&&sleepDone(k)?1:0);
+  if(past){ const rs=routineStat(k); total=rs.tot; doneN=rs.done; }
+  $("rtTitle").textContent=past?"Рутина · "+DAY_FULL[(new Date(k+"T00:00").getDay()+6)%7].toLowerCase()+", "+new Date(k+"T00:00").toLocaleDateString("uk-UA",{day:"numeric",month:"long"}):"Рутина сьогодні";
+  $("rtEdit").hidden=past;
   $("rtCount").textContent=doneN+" / "+total;
   $("rtBar").style.width=(total?doneN/total*100:0)+"%";
-  if(sl&&!rtEditing) renderSleep(list,k);
+  if(sl&&!rtEditing){ if(past){ const from=Object.keys(state.routine.sleep||{}).sort()[0]; if(from&&k>=from) rtPastAuto(list,null,k,"sleep"); } else renderSleep(list,k); }
   items.forEach((it,idx)=>{
+    if(past&&it.since&&it.since>k) return;
+    if(past&&(it.type==="journal"||it.type==="top3")){ rtPastAuto(list,it,k,it.type); return; }
     const r=document.createElement("div");
     if(rtEditing){
       r.className="rt-row";
@@ -3149,7 +3219,7 @@ function renderRoutine(){
     } else {
       const done=rtDone(it.id,k), st=rtStreak(it.id);
       r.className="rt-row"+(done?" done":"");
-      r.innerHTML='<button class="rc" aria-pressed="'+done+'" aria-label="Виконано сьогодні">'+(done?"✓":"")+'</button><span class="rn"></span><span class="rs"'+(st?rtStA(st):"")+'>'+(st?rtSt(st):"")+'</span>';
+      r.innerHTML='<button class="rc" aria-pressed="'+done+'" aria-label="'+(past?"Виконано за "+k:"Виконано сьогодні")+'">'+(done?"✓":"")+'</button><span class="rn"></span><span class="rs"'+(st?rtStA(st):"")+'>'+(st?rtSt(st):"")+'</span>';
       r.querySelector(".rn").textContent=it.t;
       r.querySelector(".rc").onclick=()=>rtToggle(it.id,k);
     }
@@ -3318,7 +3388,7 @@ document.addEventListener("click",e=>{const c=$("calPop"); if(!c.hidden&&!c.cont
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("calPop").hidden) closeCal();});
 renderClock(); setInterval(()=>{renderClock(); if(document.visibilityState==="visible"&&!(document.activeElement&&document.activeElement.classList.contains("tnote"))) renderNowTasks(sortedOpen());},30000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")renderClock();});
-function checkNewDay(){ if(renderedDay&&renderedDay!==todayStr()){ if(rollFocus()) save(true); render(); } }
+function checkNewDay(){ if(renderedDay&&renderedDay!==todayStr()){ rtOff=0; if(rollFocus()) save(true); render(); } }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkNewDay();});
 setInterval(checkNewDay,60000);
 const tRep=repPicker(null);
@@ -4572,7 +4642,7 @@ function setSync(kind){
 const OWNER="sitka9x9-owner";
 function freshState(){ return newUserState(); }
 function resetLocal(){
-  [LS,BASE,DIRTY,CONFLICT,"sitka9x9-bk-ts","sitka9x9-tf","sitka9x9-cal"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}}); calData=null; calFeeds=null;
+  [LS,BASE,DIRTY,CONFLICT,"sitka9x9-bk-ts","sitka9x9-tf","sitka9x9-cal","sitka9x9-rtnight"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}}); calData=null; calFeeds=null;
   state=freshState(); runMigrations(); pending=false; clearTimeout(saveTimer);
 }
 function checkOwner(){
