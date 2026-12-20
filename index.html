@@ -841,6 +841,113 @@ header .hright{margin-left:auto}
 .fk-banner{background:var(--fk-ban-bg);border:1px solid var(--fk-ban-bd);color:var(--fk-ban-ink);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px}
 .fk-it{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 16px;margin-bottom:10px;box-shadow:inset 4px 0 0 var(--c);transition:outline-color .2s}
 .fk-it.flash,.fk-pick.flash,.fk-form.flash{outline:2px solid #E2B93B;outline-offset:2px}
+/* v57: «🎯 Цілі» */
+@media (min-width:1100px) and (max-width:1299.98px){ header .tabs button{padding:8px 8px} header .tabs .badge{margin-left:3px} }
+#viewGoals{margin-top:4px}
+.gx-empty{max-width:640px;margin:40px auto;text-align:center}
+.gx-big{font:700 22px var(--fd);margin:10px 0 4px}
+.gx-hint{font-size:12px;color:var(--muted);margin-top:6px}
+.gx-paste{display:flex;flex-direction:column;gap:8px;margin-top:12px;text-align:left}
+.gx-paste textarea{min-height:180px;font:13px/1.45 var(--fm)}
+.gx-msg{font-size:12px;color:#C0413A}
+.gx-b{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.gx-btn{border:1px solid #5b4f20;background:#2a2512;color:#E2B93B;border-radius:10px;min-height:38px;padding:0 14px;font:600 13px var(--fb);cursor:pointer}
+.gx-btn:disabled{opacity:.45;cursor:default}
+.gx-btn.g{border-color:var(--line);background:none;color:var(--muted)}
+.gx-del{margin-left:auto}
+.gx-gone{font-size:13px;border:1px dashed #5b4f20;border-radius:10px;padding:8px 10px;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;text-align:left}
+.gx-tb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.gx-seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:4px}
+.gx-seg button{border:0;background:none;color:var(--muted);font:12.5px var(--fm);padding:6px 13px;border-radius:99px;cursor:pointer}
+.gx-seg button.on{background:#2a2512;color:#E2B93B;box-shadow:inset 0 0 0 1px #5b4f20}
+.gx-tgl{border:1px solid var(--line);background:none;border-radius:99px;min-width:38px;height:32px;font-size:14px;opacity:.5;cursor:pointer}
+.gx-tgl.on{opacity:1;border-color:#5b4f20;background:#2a2512}
+.gx-pill{border:1px solid #5b4f20;background:#2a2512;color:#E2B93B;border-radius:99px;padding:6px 12px;font:600 12.5px var(--fb);white-space:nowrap;cursor:pointer;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.gx-pill.off{background:none;border-color:var(--line);color:var(--muted)}
+.gx-sum{margin-left:auto;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font:12px var(--fm);color:var(--muted);white-space:pre}
+.gx-main{display:none}
+.gx.wide .gx-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100vh - 190px);min-height:540px}
+.gx.wide .gx-list{display:none}
+.gx.wide .gx-tb .gx-seg,.gx-tb{}
+.gx:not(.wide) .gx-tb{display:none}
+.gx-map{position:relative;overflow:auto;background-color:var(--paper);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;border-radius:0 0 0 16px}
+.gx-cv{position:relative}
+.gx-col{position:absolute;top:22px;font:11px var(--fm);color:var(--muted);letter-spacing:.12em}
+.gx-svg{position:absolute;left:0;top:0;pointer-events:none}
+.gx-svg path{fill:none;stroke-width:1.6;opacity:.55}
+.gx-svg path.hi{opacity:1;stroke-width:2.4}.gx-svg path.dim{opacity:.15}
+.gx-n{position:absolute;transform:translateY(-50%);width:max-content;transition:opacity .2s}
+.gx-n.dim{opacity:.38}
+.gx-core{width:144px;height:144px;border-radius:50%;border:2px solid #E2B93B;background:var(--sheet);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 36px rgba(226,185,59,.22);cursor:pointer;color:var(--ink);padding:0 12px}
+.gx-ce{font-size:22px}.gx-cy{font:700 28px/1 var(--fd)}.gx-cs{font-size:11px;color:var(--muted);margin-top:4px}
+.gx-sph{width:176px;height:40px;border-radius:14px;border:1.5px solid var(--line);background:var(--sheet);display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.gx-sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.gx-star{margin-left:auto;border:0;background:none;font-size:15px;padding:2px 4px;opacity:.35;filter:grayscale(1);cursor:pointer}
+.gx-star.on{opacity:1;filter:none}
+.gx-sph.foc{box-shadow:0 0 0 3px rgba(226,185,59,.12),0 0 18px rgba(226,185,59,.18)}
+.gx-sph.sel{outline:2px solid #E2B93B;outline-offset:2px}
+.gx-g{height:32px;border-radius:99px;border:1px solid var(--line);background:var(--sheet);display:flex;align-items:center;gap:6px;padding:0 12px 0 9px;font-size:13px;white-space:nowrap;cursor:pointer;color:var(--ink)}
+.gx-lv{font:11.5px var(--fm);color:var(--muted)}
+.gx-g.q .gx-lv{color:#B8901F}
+.gx-g.sel{border-color:#E2B93B;box-shadow:0 0 0 3px rgba(226,185,59,.15)}
+.gx-g.done{opacity:.6}.gx-g.off{opacity:.45;text-decoration:line-through}
+.gx-g.pk{border-style:dashed;opacity:.7}.gx-g.q2{border-style:dashed}
+.gx-cnt{font:11px var(--fm);color:var(--muted);border-left:1px solid var(--line);padding-left:6px;margin-left:2px}
+.gx-st{height:28px;border-radius:99px;border:1px dashed var(--line);background:var(--sheet);display:flex;align-items:center;gap:6px;padding:0 11px 0 8px;font-size:12.5px;white-space:nowrap;cursor:pointer;color:var(--ink)}
+.gx-st.sel{border-style:solid;border-color:#E2B93B}.gx-st.done{opacity:.55;text-decoration:line-through}
+.gx-dt{font:11px var(--fm);color:var(--muted)}
+.gx-add{height:26px;border-radius:99px;border:1px dashed #5b4f20;background:none;color:#B8901F;font:600 12px var(--fb);padding:0 10px;cursor:pointer}
+.gx-n.now::after{content:"ЗАРАЗ";position:absolute;top:-9px;right:-8px;font:700 9px var(--fm);letter-spacing:.06em;background:#E2B93B;color:#1a1405;border-radius:6px;padding:1px 5px}
+.gx-n.now{animation:gxpulse 2.2s ease-in-out infinite}
+@keyframes gxpulse{0%,100%{box-shadow:0 0 0 0 rgba(226,185,59,.45)}50%{box-shadow:0 0 0 7px rgba(226,185,59,0)}}
+.gx-pn{border-left:1px solid var(--line);padding:16px 18px 24px;overflow:auto;background:var(--sheet)}
+.gx-none{color:var(--muted);text-align:center;margin:60px 0 16px}
+.gx-pb{display:block;margin:0 auto}
+.gx-bc{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font:11.5px var(--fm);color:var(--muted);margin-bottom:12px}
+.gx-bc>*{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.gx-bc button{cursor:pointer}.gx-bc .cur{color:#B8901F;border-color:#5b4f20}
+.gx-h{font:700 19px/1.25 var(--fd);margin:0 0 8px}
+.gx-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.gx-tags span{font:11.5px var(--fm);border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--muted)}
+.gx-tags span.a{color:#B8901F;border-color:#5b4f20}
+.gx-box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--paper);font-size:13.5px}
+.gx-cr{white-space:pre-line}
+.gx-lab{font:11px var(--fm);color:var(--muted);letter-spacing:.1em;margin:14px 0 8px;display:flex;align-items:center}
+.gx-lab button{margin-left:auto;font:600 12px var(--fb);letter-spacing:0;background:none;border:0;color:#B8901F;cursor:pointer}
+.gx-row{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px;background:var(--paper);cursor:pointer;font:13px var(--fb);color:var(--ink);text-align:left}
+.gx-row .gx-tx{flex:1;min-width:0}.gx-gt{color:var(--muted)}.gx-acc{color:#B8901F!important}
+.gx-sts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:1px solid var(--line);border-radius:14px;padding:6px}
+.gx-sts button{border:1px solid transparent;background:none;color:var(--muted);border-radius:10px;min-height:52px;font:11.5px var(--fm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.gx-sts button span{font-size:17px}
+.gx-sts button.on{background:#2a2512;border-color:#5b4f20;color:#E2B93B}
+.gx-tgr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:13.5px}
+.gx-tgr small{display:block;color:var(--muted);font-size:11.5px}
+.gx-sw{margin-left:auto;width:44px;height:26px;border-radius:99px;border:1px solid var(--line);background:var(--paper);position:relative;flex:none;cursor:pointer}
+.gx-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#56646F;transition:left .2s,background .2s}
+.gx-sw.on{background:#2a2512;border-color:#5b4f20}.gx-sw.on::after{left:21px;background:#E2B93B}
+.gx-ed label{display:block;font:11px var(--fm);color:var(--muted);margin:10px 0 4px}
+.gx-ed input,.gx-ed textarea,.gx-ed select{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:16px var(--fb);padding:8px 10px}
+.gx-ed textarea{min-height:70px;resize:vertical}
+.gx-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2a2512;border:1px solid #5b4f20;color:#F2E6B8;border-radius:12px;padding:9px 14px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:calc(100vw - 32px)}
+.gx-toast.on{opacity:1}
+.gx-list{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.gx-lh{margin:0 0 6px;font:600 16px var(--fd)}
+.gx-li{border-top:1px solid var(--line)}
+.gx-lr{display:flex;align-items:center;gap:8px;min-height:48px}
+.gx-mk{width:4px;align-self:stretch;border-radius:2px;margin:6px 0}
+.gx-lst{flex:0 0 44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gx-lst.ro{cursor:default;border-style:dashed}
+.gx-ltx{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;border:0;background:none;text-align:left;color:var(--ink);font:15px var(--fb);cursor:pointer;padding:6px 0}
+.gx-ltx .gx-tx{min-width:0;overflow-wrap:anywhere}
+.gx-ld{font:11.5px var(--fm);color:var(--muted);width:100%}
+.gx-lr.done .gx-tx{text-decoration:line-through;color:var(--muted)}
+.gx-ldet{padding:4px 0 12px}
+.gx-ls{padding:4px 14px;margin:0}
+.gx-list>.card{margin:0}
+.gx-ls.open{box-shadow:inset 3px 0 0 var(--c)}
+.gx-lsh{display:flex;align-items:center;gap:6px}
+.gx-lsb{flex:1;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:600 15px var(--fb);min-height:44px;cursor:pointer;text-align:left}
+.gx-lfoot{padding:4px 0 20px}
 /* v55: «🎲 Коли нудно» */
 .b-home{background:#2a2512;border:1px solid #5b4f20;color:#E2B93B;font:700 13px var(--fb);border-radius:10px;min-height:38px;padding:0 12px;cursor:pointer;white-space:nowrap}
 .isub{max-width:720px;margin:0 auto 12px}
@@ -1335,6 +1442,7 @@ div.tl-b{cursor:default}
     <div class="tabs" role="tablist">
     <button role="tab" id="tabPlayer" aria-selected="false" hidden>Гравець<span class="tabovr" id="tabOvr" hidden></span></button>
     <button role="tab" id="tabGrid" aria-selected="true">Сітка</button>
+    <button role="tab" id="tabGoals" aria-selected="false" hidden>🎯 Цілі</button>
     <button role="tab" id="tabTasks" aria-selected="false">Задачі<span class="badge" id="taskBadge" hidden></span></button>
     <button role="tab" id="tabIdeas" aria-selected="false">Ідеї<span class="badge idea" id="ideaBadge" hidden></span></button>
     <button role="tab" id="tabProjects" aria-selected="false">Проєкти</button>
@@ -1464,6 +1572,7 @@ div.tl-b{cursor:default}
 
   </div><!-- /viewGrid -->
 
+  <div id="viewGoals" hidden></div>
   <div id="viewTasks" hidden>
     <section class="card" style="margin-top:0">
       <h2>Нова задача</h2>
@@ -1672,10 +1781,12 @@ const wk=()=>isoWeek(weekStart);
 
 /* ---------- state ---------- */
 function ensureRoutine(){ if(!state.routine||!Array.isArray(state.routine.items)) state.routine={items:[],log:(state.routine&&state.routine.log)||{},water:{},v:2}; state.routine.log=state.routine.log||{}; }
-const APP_VERSION=56, APP_DATE="10.12.2026";
+const APP_VERSION=57, APP_DATE="20.12.2026";
 const SCHEMA=5;
 /* what's new: "for" = all | grid | diary */
 const CHANGELOG=[
+ {v:57,date:"20.12.2026",items:[
+   {t:"🎯 Цілі: нова вкладка з деревом цілей — сфери, рівні (3 роки · 2027 · Q1), кроки. Познач ⭐ до 2 сфер у фокусі й одну ціль „зараз“. Цілі вставляються блоком з файлу.",for:"grid"}]},
  {v:56,date:"10.12.2026",items:[
    {t:"Рутина: пропустив відмітки ввечері? Тапни „вчора“ чи „позавчора“ над списком і відміть — серія 🔥 повернеться. Після півночі сайт сам підкаже.",for:"grid"}]},
  {v:55,date:"29.11.2026",items:[
@@ -1788,6 +1899,7 @@ function normalize(){
   Object.keys(state.routine.sleep).forEach(d=>{ if(d<lim) delete state.routine.sleep[d]; });
   if(state.counter&&typeof state.counter==="object"&&state.counter.days&&typeof state.counter.days==="object"){   // v52: лічильник — лише останні 400 днів
     const o4=new Date(); o4.setDate(o4.getDate()-400); const l4=dayKey(o4); Object.keys(state.counter.days).forEach(d=>{ if(d<l4) delete state.counter.days[d]; }); }
+  normGoals();
   if(state.bored&&typeof state.bored==="object"&&state.bored.log&&typeof state.bored.log==="object"){   // v55: журнал «Коли нудно» — останні 400 днів
     const o4=new Date(); o4.setDate(o4.getDate()-400); const l4=dayKey(o4); Object.keys(state.bored.log).forEach(d=>{ if(d<l4) delete state.bored.log[d]; }); }
   normFocus();
@@ -1991,7 +2103,8 @@ const FEATURES=[
  {k:"player",e:"🏆",n:"Гравець",d:"рейтинг 1–99 за твоїми даними",off:true},
  {k:"grid",e:"🔲",n:"Сітка 9×9",d:"цілі й звички за опорами"},
  {k:"counter",e:"✦",n:"Лічильник днів",d:"особистий лічильник днів поспіль (видно лише тобі)",off:true},
- {k:"bored",e:"🎲",n:"Коли нудно",d:"список дрібниць і випадкова пропозиція",off:true}
+ {k:"bored",e:"🎲",n:"Коли нудно",d:"список дрібниць і випадкова пропозиція",off:true},
+ {k:"goals",e:"🎯",n:"Цілі",d:"карта цілей: сфери, рівні, фокус",off:true}
 ];
 const ACCENTS=[["yellow","Жовтий","#E2B93B"],["rose","Рожевий","#D9668F"],["lilac","Бузковий","#8E6CCF"],["mint","М'ятний","#3BA88F"],["sky","Блакитний","#4A90D9"],["red","Червоний","#D2544B"]];
 const CAT_COLORS=["#2F8A78","#A9487A","#7556B3","#C9A227","#C2557A","#2F6FB0","#C0413A","#56646F","#7A6440","#3BA88F"];
@@ -2012,6 +2125,7 @@ function ensureSettings(){
 const S=()=>state.settings||{features:{},fields:{}};
 const feat=k=>{const s=S(); return !s.features||s.features[k]!==false;};
 const isDiary=()=>S().mode==="diary";
+const goalsOn=()=>{const f=S().features||{}; return f.goals===true||(f.goals===undefined&&S().mode==="grid");};   // v57
 const boredOn=()=>{const f=S().features||{}; return f.bored===true||(f.bored===undefined&&S().mode==="grid");};   // v55: у «Щоденнику» лише якщо увімкнено в ⚙️
 const counterOn=()=>{const f=S().features||{}; return S().mode==="grid"&&(f.counter===true||f.counter===undefined);};   // v52: лише «Сітка»
 const sleepOn=()=>{const f=S().features||{}; return f.sleep===true||(f.sleep===undefined&&S().mode==="grid");};   // off by default for the diary mode
@@ -2065,7 +2179,7 @@ function applyFeatures(){
   show("mandala",g); show("gridMeta",g); show("gridBar",g); show("gridHint",g);
   show("top3",feat("top3")); if(!feat("top3")) show("mplan",false);
   show("journalCard",feat("journal")); show("heatCard",feat("heatmap")); show("claudeCard",feat("report"));
-  show("dateBtn",feat("calendar")); show("tabIdeas",feat("ideas")); show("tabProjects",feat("projects"));
+  show("dateBtn",feat("calendar")); show("tabIdeas",feat("ideas")); show("tabGoals",goalsOn()); show("tabProjects",feat("projects"));
   show("nextCard",!diary); show("rtCard",feat("routine"));
   { const h=$("homeTop"); h.classList.toggle("gl",!diary); h.classList.toggle("nort",!feat("routine")); h.classList.toggle("not3",!feat("top3")); }
   show("nowPanel",!diary||feat("routine"));
@@ -2075,7 +2189,7 @@ function applyFeatures(){
   document.querySelector("header h1").textContent=S().title||"Сітка 9×9";
   const f=S().fields||{}; ["time","dur","imp","rep"].forEach(k=>{ const el=document.querySelector('[data-field="'+k+'"]'); if(el) el.hidden=f[k]===false; });
   show("tabPlayer",playerOn());
-  if((!feat("ideas")&&!$("viewIdeas").hidden)||(!feat("projects")&&!$("viewProjects").hidden)||(!playerOn()&&!$("viewPlayer").hidden)) showView("grid");
+  if((!feat("ideas")&&!$("viewIdeas").hidden)||(!goalsOn()&&!$("viewGoals").hidden)||(!feat("projects")&&!$("viewProjects").hidden)||(!playerOn()&&!$("viewPlayer").hidden)) showView("grid");
 }
 /* quick add: natural language */
 const UA_MONTHS=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
@@ -3410,16 +3524,19 @@ function showView(v){
   if(v==="player"&&!playerOn()) v="grid";
   $("viewPlayer").hidden=v!=="player"; $("tabPlayer").setAttribute("aria-selected",v==="player");
   document.querySelector(".wrap").classList.toggle("wide",v==="player");
+  if(v==="goals"&&!goalsOn()) v="grid";
+  $("viewGoals").hidden=v!=="goals"; $("tabGoals").setAttribute("aria-selected",v==="goals");
   $("viewGrid").hidden=v!=="grid"; $("viewTasks").hidden=v!=="tasks"; $("viewIdeas").hidden=v!=="ideas"; $("viewProjects").hidden=v!=="projects";
   $("tabProjects").setAttribute("aria-selected",v==="projects"); if(v==="projects") renderProjects();
   $("tabGrid").setAttribute("aria-selected",v==="grid"); $("tabTasks").setAttribute("aria-selected",v==="tasks"); $("tabIdeas").setAttribute("aria-selected",v==="ideas");
   if(v==="ideas") renderIdeas();
+  if(v==="goals") renderGoals();
   if(v==="player"){ plCache=null; renderPlayer(); }
   document.documentElement.setAttribute("data-view",v);
   try{localStorage.setItem("sitka9x9-view",v)}catch(e){}
 }
-$("tabGrid").onclick=()=>{showView("grid");renderTasks();}; $("tabTasks").onclick=()=>{showView("tasks");renderTasks();};
-try{const v0=localStorage.getItem("sitka9x9-view"); if(v0==="tasks"||v0==="ideas"||v0==="projects"||v0==="player") setTimeout(()=>showView(v0),0);}catch(e){}
+$("tabGrid").onclick=()=>{showView("grid");renderTasks();}; $("tabGoals").onclick=()=>showView("goals"); $("tabTasks").onclick=()=>{showView("tasks");renderTasks();};
+try{const v0=localStorage.getItem("sitka9x9-view"); if(v0==="tasks"||v0==="ideas"||v0==="projects"||v0==="player"||v0==="goals") setTimeout(()=>showView(v0),0);}catch(e){}
 $("tabProjects").onclick=()=>showView("projects");
 $("tabPlayer").onclick=()=>showView("player");
 $("projAdd").onclick=()=>{ const w=$("projAddWrap"); if(w.firstChild){w.innerHTML="";return;} const f=projForm(null); w.appendChild(f); f.querySelector(".pf-n").focus(); };
@@ -3475,6 +3592,7 @@ function render(){
   renderProjects();
   renderTasks();
   renderRoutine();
+  if(!$("viewGoals").hidden) renderGoals();
   if(!$("viewIdeas").hidden) renderIdeas(); else { const n=newCount(); $("ideaBadge").hidden=!n; $("ideaBadge").textContent=n; }
   if(openP!==null) renderSheet();
   if(!$("viewPlayer").hidden) renderPlayer();
@@ -4506,6 +4624,7 @@ function buildReport(){
     const pn=pnoteGet(P.id,w); if(pn) L.push("Нотатки опори: "+pn.replace(/\n+/g," / "));
   });
   if(feat("grid")&&!isDiary()){ const fl=focusReportLines(w); if(fl.length){ L.push(""); fl.forEach(x=>L.push(x)); } }
+  { const gl=goalsReportLine(); if(gl){ L.push(""); L.push(gl); } }
   ensureProjects();
   L.push(""); L.push("## Проєкти");
   const ap=activeProjects(); if(!ap.length) L.push("- немає активних");
@@ -6101,6 +6220,292 @@ function renderBored(){
   if(wn){ ft.appendChild(document.createTextNode("Цей тиждень: ")); ft.appendChild(hxEl("b","",String(wn))); ft.appendChild(document.createTextNode(" "+pl(wn,"дрібниця","дрібниці","дрібниць")+" зроблено")); } else ft.textContent="Цей тиждень: ще нічого";
   lc.appendChild(ft);
 }
+
+/* ---------- v57: «🎯 Цілі», Етап 1 — дерево цілей (лише дані користувача; жодних цілей у коді) ----------
+   state.goals={core:{y,s},spheres:[{id,e,n,c}],items:[{id,s,l:q|q2|y|3y|lock|park,no,sh,t,d,k,st,stAt,steps:[{id,t,d,st,stAt}]}],focus:[id≤2],now:{g,s}|null} */
+const G_ST=["⏳","✅","❌"], G_STN=["в процесі","досягнуто","знято"];
+const G_ORD={q:0,q2:1,y:2,"3y":3,lock:4,park:5}, G_UP={q:1,q2:1,y:1,"3y":1};
+const G_NUM="①②③④⑤⑥⑦⑧⑨";
+const gYear=()=>{ const g=state.goals; return (g&&g.yr)||"2027"; };
+const gLv=l=>({"3y":"3 роки",y:gYear(),q:"Q1",q2:"Q2 резерв",lock:"🔒",park:"🅿️"})[l]||l;
+let GS={f:"q",lock:true,park:false,dim:true,sel:null,open:{},edit:false,paste:false,mx:{}};
+try{ const v=JSON.parse(localStorage.getItem("sitka9x9-gview")||"null"); if(v&&typeof v==="object"){ if(["q","y","3y","all"].includes(v.f)) GS.f=v.f; if(typeof v.lock==="boolean") GS.lock=v.lock; if(typeof v.park==="boolean") GS.park=v.park; if(typeof v.dim==="boolean") GS.dim=v.dim; } }catch(e){}
+const gSaveView=()=>{ try{ localStorage.setItem("sitka9x9-gview",JSON.stringify({f:GS.f,lock:GS.lock,park:GS.park,dim:GS.dim})); }catch(e){} };
+const gData=()=>state.goals&&typeof state.goals==="object"?state.goals:null;
+const gItems=()=>{ const g=gData(); return g&&Array.isArray(g.items)?g.items:[]; };
+const gSpheres=()=>{ const g=gData(); return g&&Array.isArray(g.spheres)?g.spheres:[]; };
+const gSph=id=>gSpheres().find(x=>x.id===id);
+const gItem=id=>gItems().find(x=>x.id===id);
+function gStep(id){ for(const g of gItems()){ const s=(g.steps||[]).find(x=>x.id===id); if(s) return [g,s]; } return [null,null]; }
+const gFocus=()=>{ const g=gData(); return g&&Array.isArray(g.focus)?g.focus:[]; };
+const gNow=()=>{ const g=gData(); return g&&g.now&&g.now.g?g.now:null; };
+let gSeq=0; const gId=()=>"g"+(Date.now()+(gSeq++)).toString(36);
+function gEnsure(){ if(!state.goals||typeof state.goals!=="object") state.goals={}; const g=state.goals;
+  if(!g.core||typeof g.core!=="object") g.core={y:"",s:""}; ["spheres","items","focus"].forEach(k=>{ if(!Array.isArray(g[k])) g[k]=[]; }); if(g.now===undefined) g.now=null; return g; }
+function normGoals(){
+  const g=state.goals; if(g==null) return; if(typeof g!=="object"||Array.isArray(g)){ delete state.goals; return; }
+  ["spheres","items","focus"].forEach(k=>{ if(!Array.isArray(g[k])) g[k]=[]; });
+  g.items.forEach(it=>{ if(!Array.isArray(it.steps)) it.steps=[]; });
+  const sids=new Set(g.spheres.map(s=>s.id)); g.focus=g.focus.filter((x,i,a)=>sids.has(x)&&a.indexOf(x)===i).slice(0,2);
+  if(g.now){ const it=g.items.find(x=>x.id===g.now.g); if(!it||(g.now.s&&!it.steps.some(x=>x.id===g.now.s))) g.now=null; }
+}
+function gVis(it){ if(it.l==="lock") return GS.lock; if(it.l==="park") return GS.park; if(GS.f==="all") return true; return it.l===GS.f||(GS.f==="q"&&it.l==="q2"); }
+function gToast(t){ let el=$("gxToast"); if(!el){ el=document.createElement("div"); el.id="gxToast"; el.className="gx-toast"; el.setAttribute("role","status"); document.body.appendChild(el); }
+  el.textContent=t; el.classList.add("on"); clearTimeout(gToast.h); gToast.h=setTimeout(()=>el.classList.remove("on"),1800); }
+function gSetSt(o,v){ o.st=v; o.stAt=todayStr(); save(); renderGoals(); }
+function gToggleFocus(id){ const G=gEnsure(), i=G.focus.indexOf(id); if(i>=0) G.focus.splice(i,1); else { if(G.focus.length>=2){ gToast("У фокусі вже 2 сфери — спершу зніми одну ⭐"); return; } G.focus.push(id); } save(); renderGoals(); }
+function gSetNow(gid,sid){ const G=gEnsure(), n=G.now, same=n&&n.g===gid&&(n.s||null)===(sid||null); G.now=same?null:{g:gid,s:sid||null}; save(); gToast(same?"«Зараз» знято":"🎯 Тепер працюєш над цим"); renderGoals(); }
+function gAddStep(it){ const s={id:gId(),t:"Новий крок",d:"—",st:0}; it.steps.push(s); GS.open[it.id]=1; GS.sel={t:"st",id:s.id}; GS.edit=true; save(); renderGoals(); setTimeout(()=>{ const i=document.querySelector("#viewGoals .gx-ed input"); if(i){ i.focus(); i.select(); } },30); }
+function gAddGoal(sid){ const G=gEnsure(), it={id:gId(),s:sid,l:"q",sh:"Нова ціль",t:"Нова ціль",d:"31.03",k:"",st:0,steps:[]}; G.items.push(it); if(GS.f!=="all") GS.f="q"; GS.sel={t:"g",id:it.id}; GS.edit=true; save(); renderGoals(); }
+function gDelGoal(it){ const G=gEnsure(); G.items=G.items.filter(x=>x.id!==it.id); if(G.now&&G.now.g===it.id) G.now=null; GS.sel={t:"s",id:it.s}; GS.edit=false; save(); renderGoals(); }
+function gDelStep(it,st){ it.steps=it.steps.filter(x=>x.id!==st.id); const G=gEnsure(); if(G.now&&G.now.s===st.id) G.now=null; GS.sel={t:"g",id:it.id}; GS.edit=false; save(); renderGoals(); }
+/* ---- імпорт блоку (Додаток А ТЗ) ---- */
+const G_EMO=/^((?:\p{Extended_Pictographic}|\p{Emoji_Presentation})(?:️|⃣|[\u{1F3FB}-\u{1F3FF}]|‍(?:\p{Extended_Pictographic}|\p{Emoji_Presentation})️?)*)\s*/u;
+function gParse(text){
+  const R={core:null,spheres:[],items:[],warns:[]}; let sp=null, last=null;
+  String(text||"").replace(/\r/g,"").split("\n").forEach((raw,i)=>{ const l=raw.trim(); if(!l) return;
+    let m;
+    if(!R.core&&(m=l.match(/^🎯\s*ЦІЛІ\s*[·\-—]\s*(\d{4})\s*(?:[·\-—]\s*(.*))?$/i))){ R.core={y:m[1],s:(m[2]||"").trim()}; return; }
+    if(/^##\s*/.test(l)){ let h=l.replace(/^##\s*/,""), c=null; const cm=h.match(/\s#([0-9a-f]{6})\s*$/i); if(cm){ c="#"+cm[1].toUpperCase(); h=h.slice(0,cm.index).trim(); }
+      let e="🎯"; const em=h.match(G_EMO); if(em){ e=em[1]; h=h.slice(em[0].length).trim(); }
+      if(!h){ R.warns.push("рядок "+(i+1)+": сфера без назви"); sp=null; return; }
+      sp={e,n:h,c}; R.spheres.push(sp); last=null; return; }
+    if(!l.includes(" | ")&&!/^-\s/.test(l)) return;
+    if(/^-\s/.test(l)){ if(!last){ R.warns.push("рядок "+(i+1)+": крок без цілі"); return; } const f=l.replace(/^-\s+/,"").split(" | ").map(x=>x.trim());
+      if(f[0]) last.steps.push({t:f[0].slice(0,40),d:f[1]||"—"}); return; }
+    if(!sp){ R.warns.push("рядок "+(i+1)+": ціль поза сферою"); return; }
+    const lm=l.match(/^(3\s*роки|20\d\d|Q1|Q2|🔒|🅿\uFE0F?)\s*(.*)$/iu);
+    if(!lm){ R.warns.push("рядок "+(i+1)+": невідомий рівень"); return; }
+    const lt=lm[1].toLowerCase(), lv=/роки/.test(lt)?"3y":/^20\d\d$/.test(lt)?"y":lt==="q1"?"q":lt==="q2"?"q2":lt==="🔒"?"lock":"park";
+    if(lv==="y"&&!R.yr) R.yr=lm[1];
+    let rest=lm[2], no="";   // номер лише після Q1/Q2: «Q1 ① …» або «Q1 1 …»
+    if(lv==="q"||lv==="q2"){ const nm=rest.match(/^([①-⑨]|[1-9])\s+/); if(nm){ no=/^[1-9]$/.test(nm[1])?G_NUM[+nm[1]-1]:nm[1]; rest=rest.slice(nm[0].length); } }
+    const f=rest.split(" | ").map(x=>x.trim()), dash=x=>x&&x.length?x:"—";
+    const sh=(f[0]||"").slice(0,24); if(!sh){ R.warns.push("рядок "+(i+1)+": ціль без назви"); return; }
+    last={sp:sp.n,l:lv,no,sh,t:f[1]&&f[1]!=="—"?f[1]:sh,d:dash(f[2]),k:dash(f[3]),steps:[]}; R.items.push(last); });
+  return R;
+}
+function gImport(R){
+  const G=gEnsure(); let add=0,upd=0,same=0;
+  if(R.core) G.core={y:R.core.y,s:R.core.s}; if(R.yr) G.yr=R.yr;
+  const used=G.spheres.map(s=>s.c);
+  R.spheres.forEach(ps=>{ let s=G.spheres.find(x=>x.n.toLowerCase()===ps.n.toLowerCase());
+    if(!s){ const c=ps.c||CAT_COLORS.find(x=>!used.includes(x))||CAT_COLORS[G.spheres.length%CAT_COLORS.length]; used.push(c); s={id:"s"+hsh(ps.n.toLowerCase()).toString(36),e:ps.e,n:ps.n,c}; while(G.spheres.some(x=>x.id===s.id)) s.id+="x"; G.spheres.push(s); }
+    else { if(ps.e) s.e=ps.e; if(ps.c) s.c=ps.c; } ps.id=s.id; });
+  const seen=new Set();
+  R.items.forEach(pi=>{ const sid=R.spheres.find(x=>x.n===pi.sp).id;
+    const it=G.items.find(x=>x.s===sid&&x.l===pi.l&&String(x.sh).toLowerCase()===pi.sh.toLowerCase());
+    if(!it){ G.items.push({id:gId(),s:sid,l:pi.l,no:pi.no,sh:pi.sh,t:pi.t,d:pi.d,k:pi.k,st:0,steps:pi.steps.map(x=>({id:gId(),t:x.t,d:x.d,st:0}))}); add++; return; }
+    seen.add(it.id); let ch=false;
+    ["no","t","d","k"].forEach(k=>{ if((it[k]||"")!==(pi[k]||"")){ it[k]=pi[k]; ch=true; } });
+    if(!Array.isArray(it.steps)) it.steps=[];
+    pi.steps.forEach(ps=>{ if(!it.steps.some(x=>String(x.t).toLowerCase()===ps.t.toLowerCase())){ it.steps.push({id:gId(),t:ps.t,d:ps.d,st:0}); ch=true; } });
+    if(ch) upd++; else same++; });
+  const gone=G.items.filter(x=>!seen.has(x.id)&&!R.items.some(pi=>{ const s=R.spheres.find(y=>y.n===pi.sp); return s&&s.id===x.s&&pi.l===x.l&&pi.sh.toLowerCase()===String(x.sh).toLowerCase(); }));
+  save(); return {add,upd,same,gone};
+}
+function gPasteUI(box){
+  const w=document.createElement("div"); w.className="gx-paste";
+  const ta=document.createElement("textarea"); ta.spellcheck=false; ta.setAttribute("aria-label","Блок цілей"); ta.placeholder="🎯 ЦІЛІ · рік · підпис\n## 💼 Сфера #4A90D9\nQ1 ① Коротко | Повна назва | 31.03 | Готово, якщо …\n- Крок | 31.01"; w.appendChild(ta);
+  const wr=document.createElement("div"); wr.className="gx-msg"; wr.hidden=true; w.appendChild(wr);
+  const br=document.createElement("div"); br.className="gx-b";
+  const go=document.createElement("button"); go.type="button"; go.className="gx-btn"; go.textContent="Додати 0 цілей"; go.disabled=true;
+  const upd=()=>{ const R=gParse(ta.value); go.textContent="Додати "+R.items.length+" "+pl(R.items.length,"ціль","цілі","цілей"); go.disabled=!R.items.length; wr.hidden=!R.warns.length; wr.textContent=R.warns.join(" · "); };
+  ta.oninput=upd;
+  go.onclick=()=>{ const R=gParse(ta.value); if(!R.items.length) return; const x=gImport(R); GS.paste=false;
+    showStatus("Додано "+x.add+" · оновлено "+x.upd+" · без змін "+x.same);
+    if(x.gone.length){ GS.gone=x.gone.map(i=>i.id); } else GS.gone=null;
+    renderGoals(); };
+  const cn=document.createElement("button"); cn.type="button"; cn.className="gx-btn g"; cn.textContent="скасувати"; cn.onclick=()=>{ GS.paste=false; renderGoals(); };
+  br.appendChild(go); if(gItems().length) br.appendChild(cn); w.appendChild(br); box.appendChild(w); return ta;
+}
+function gGoneUI(box){
+  const ids=(GS.gone||[]).filter(id=>gItem(id)); if(!ids.length){ GS.gone=null; return; }
+  const w=document.createElement("div"); w.className="gx-gone";
+  w.appendChild(document.createTextNode("У блоці немає "+ids.length+" "+pl(ids.length,"цілі","цілей","цілей")+": "+ids.map(id=>gItem(id).sh).join(", ")+" — прибрати? "));
+  const y=document.createElement("button"); y.type="button"; y.className="gx-btn g"; y.textContent="Так"; y.onclick=()=>{ const G=gEnsure(); G.items=G.items.filter(x=>!ids.includes(x.id)); normGoals(); GS.gone=null; save(); renderGoals(); };
+  const n=document.createElement("button"); n.type="button"; n.className="gx-btn"; n.textContent="Ні"; n.onclick=()=>{ GS.gone=null; renderGoals(); };
+  w.appendChild(y); w.appendChild(n); box.appendChild(w);
+}
+/* ---- звіт ---- */
+function goalsReportLine(){
+  if(!goalsOn()||!gItems().length) return null;
+  const n=[0,0,0]; gItems().filter(x=>x.l==="q").forEach(x=>n[x.st||0]++);
+  let t="Цілі Q1: ✅ "+n[1]+" · ⏳ "+n[0]+" · ❌ "+n[2];
+  const nw=gNow(); if(nw){ const it=gItem(nw.g); if(it){ const st=nw.s?it.steps.find(x=>x.id===nw.s):null; t+=" · зараз: "+(st?st.t:it.sh); } }
+  const f=gFocus().map(id=>gSph(id)).filter(Boolean).map(s=>s.n); if(f.length) t+=" · фокус: "+f.join(", ");
+  return t;
+}
+/* ---- малювання ---- */
+const gEl=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+const gLbl=it=>it.l==="q"?"Q1 "+(it.no||""):it.l==="q2"?"резерв "+(it.no||""):it.l==="park"?"🅿️ "+(it.d||""):gLv(it.l);
+const gIsNow=(it,st)=>{ const n=gNow(); return !!n&&n.g===it.id&&(st?n.s===st.id:!n.s); };
+function gSorted(sid){ return gItems().filter(x=>x.s===sid).sort((a,b)=>(G_ORD[a.l]-G_ORD[b.l])||String(a.no||"").localeCompare(String(b.no||""))); }
+function renderGoals(){
+  const root=$("viewGoals"); if(!root) return;
+  const ae=document.activeElement; if(ae&&root.contains(ae)&&(ae.tagName==="TEXTAREA"||(ae.tagName==="INPUT"&&ae.type!=="checkbox"))) return;   // не перебудовувати, поки пишеш
+  const sy=$("gxMap")?$("gxMap").scrollTop:0;
+  root.innerHTML="";
+  if(!gItems().length){ const e=gEl("section","card gx-empty"); e.appendChild(gEl("div","gx-big","🎯 Встав свої цілі")); e.appendChild(gEl("div","gx-hint","Блок готує Claude з файлу цілей")); gGoneUI(e); gPasteUI(e); root.appendChild(e); return; }
+  const wrap=gEl("div","gx"); root.appendChild(wrap);
+  wrap.appendChild(gToolbar());
+  const main=gEl("div","gx-main"); wrap.appendChild(main);
+  const map=gEl("div","gx-map"); map.id="gxMap"; main.appendChild(map);
+  const pn=gEl("aside","gx-pn"); pn.id="gxPanel"; main.appendChild(pn);
+  const list=gEl("div","gx-list"); wrap.appendChild(list);
+  const wide=window.innerWidth>=1100; wrap.classList.toggle("wide",wide);
+  if(wide){ gMap(map); map.scrollTop=sy; gPanel(pn,GS.sel); } else gList(list);
+}
+function gToolbar(){
+  const tb=gEl("div","gx-tb");
+  const seg=gEl("div","gx-seg"); [["q","Q1"],["y",gYear()],["3y","3 роки"],["all","Усе"]].forEach(([k,t])=>{ const b=gEl("button",GS.f===k?"on":"",t); b.type="button"; b.dataset.f=k; b.setAttribute("aria-pressed",GS.f===k); b.onclick=()=>{ GS.f=k; gSaveView(); renderGoals(); }; seg.appendChild(b); }); tb.appendChild(seg);
+  const tg=(t,on,ti,f)=>{ const b=gEl("button","gx-tgl"+(on?" on":""),t); b.type="button"; b.title=ti; b.setAttribute("aria-pressed",on); b.onclick=f; tb.appendChild(b); return b; };
+  tg("🔒",GS.lock,"Недоторканне",()=>{ GS.lock=!GS.lock; gSaveView(); renderGoals(); }).id="gxLock";
+  tg("🅿️",GS.park,"Паркінг",()=>{ GS.park=!GS.park; gSaveView(); renderGoals(); }).id="gxPark";
+  const F=gFocus(), fp=gEl("button","gx-pill"+(GS.dim?"":" off"),"⭐ Фокус: "+F.length+" з 2"+(F.length?" · "+F.map(id=>(gSph(id)||{}).e||"").join(" "):"")); fp.type="button"; fp.id="gxFocPill"; fp.title="Тап — притлумити / показати решту сфер";
+  fp.onclick=()=>{ GS.dim=!GS.dim; gSaveView(); renderGoals(); }; tb.appendChild(fp);
+  const nw=gNow(); let t="🎯 Зараз: —"; if(nw){ const it=gItem(nw.g), st=nw.s&&it?it.steps.find(x=>x.id===nw.s):null; if(it) t="🎯 Зараз: "+(st?st.t:it.sh); }
+  const np=gEl("button","gx-pill"+(nw?"":" off"),t); np.type="button"; np.id="gxNowPill";
+  np.onclick=()=>{ const n=gNow(); if(!n) return; const it=gItem(n.g); if(!it) return; if(!gVis(it)){ GS.f="all"; if(it.l==="lock") GS.lock=true; if(it.l==="park") GS.park=true; }
+    GS.sel=n.s?{t:"st",id:n.s}:{t:"g",id:n.g}; GS.open[n.g]=1; GS.edit=false; renderGoals(); }; tb.appendChild(np);
+  const n=[0,0,0]; gItems().filter(x=>x.l==="q").forEach(x=>n[x.st||0]++);
+  const sm=gEl("div","gx-sum"); sm.id="gxSum"; sm.textContent="✅ "+n[1]+"  ⏳ "+n[0]+"  ❌ "+n[2]+" · Q1 до 31.03"; tb.appendChild(sm);
+  return tb;
+}
+const GX={core:24,sph:230,gl:450,st:700}, GX_RH=44, GX_STH=36;
+function gCurve(x1,y1,x2,y2,c,cls){ const m=(x1+x2)/2; return '<path class="'+cls+'" stroke="'+esc(c)+'" d="M'+x1+","+y1+" C"+m+","+y1+" "+m+","+y2+" "+x2+","+y2+'"/>'; }
+function gMap(map){
+  const cv=gEl("div","gx-cv"); map.appendChild(cv); let P="", y=64;
+  [["ЯДРО",GX.core+40],["СФЕРИ",GX.sph+50],["ЦІЛІ",GX.gl+30],["КРОКИ",GX.st+30]].forEach(([t,x])=>{ const d=gEl("div","gx-col",t); d.style.left=x+"px"; cv.appendChild(d); });
+  const F=gFocus(), order=gSpheres().slice().sort((a,b)=>(F.includes(b.id)?1:0)-(F.includes(a.id)?1:0));
+  const rows=order.map(s=>{ const gs=gSorted(s.id).filter(gVis); const blocks=gs.map(g=>{ const op=GS.open[g.id]&&g.l!=="lock"&&g.l!=="park"; return {g,h:Math.max(GX_RH,op?(g.steps.length+1)*GX_STH:0)}; });
+    const h=Math.max(GX_RH,blocks.reduce((a,b)=>a+b.h,0)), r={s,blocks,y0:y,h}; y+=h+22; return r; });
+  const H=Math.max(y+30,560), cy=H/2; cv.style.height=H+"px";
+  const fo=F.length&&GS.dim, C=gData().core||{};
+  const core=gEl("button","gx-n gx-core"); core.type="button"; core.appendChild(gEl("div","gx-ce","🎯")); core.appendChild(gEl("div","gx-cy",C.y||"")); core.appendChild(gEl("div","gx-cs",C.s||""));
+  core.style.left=GX.core+"px"; core.style.top=cy+"px"; core.onclick=()=>{ GS.sel=null; GS.edit=false; renderGoals(); }; cv.appendChild(core);
+  const cR=GX.core+144;
+  rows.forEach(r=>{ const s=r.s, sy=r.y0+r.h/2, f=F.includes(s.id), dim=fo&&!f;
+    P+=gCurve(cR-4,cy,GX.sph,sy,s.c,(f?"hi":"")+(dim?" dim":""));
+    const n=gEl("div","gx-n gx-sph"+(f?" foc":"")+(dim?" dim":"")+(GS.sel&&GS.sel.t==="s"&&GS.sel.id===s.id?" sel":"")); n.dataset.sid=s.id;
+    n.appendChild(gEl("span","",s.e)); n.appendChild(gEl("span","gx-sn",s.n)); n.style.left=GX.sph+"px"; n.style.top=sy+"px"; if(f) n.style.borderColor=s.c;
+    const star=gEl("button","gx-star"+(f?" on":""),"⭐"); star.type="button"; star.title=f?"Прибрати з фокусу":"У фокус"; star.setAttribute("aria-label",(f?"Прибрати з фокусу: ":"У фокус: ")+s.n); star.onclick=e=>{ e.stopPropagation(); gToggleFocus(s.id); }; n.appendChild(star);
+    n.onclick=()=>{ GS.sel={t:"s",id:s.id}; GS.edit=false; renderGoals(); }; cv.appendChild(n);
+    let gy=r.y0;
+    r.blocks.forEach(b=>{ const g=b.g, ly=gy+b.h/2, sel=GS.sel&&GS.sel.t==="g"&&GS.sel.id===g.id, nw=gNow()&&gNow().g===g.id;
+      P+=gCurve(GX.sph+176,sy,GX.gl,ly,s.c,((sel||nw||f)?"hi":"")+(dim?" dim":""));
+      const gl=gEl("div","gx-n gx-g"+(g.l==="q"?" q":"")+(g.l==="park"?" pk":"")+(g.l==="q2"?" q2":"")+(g.l==="lock"?" lk":"")+(sel?" sel":"")+(g.st===1?" done":"")+(g.st===2?" off":"")+(dim?" dim":"")+(gIsNow(g)?" now":""));
+      gl.dataset.gid=g.id; gl.setAttribute("role","button"); gl.tabIndex=0;
+      if(g.l!=="park"&&g.l!=="lock") gl.appendChild(gEl("span","",G_ST[g.st||0]));
+      gl.appendChild(gEl("span","gx-lv",gLbl(g))); gl.appendChild(gEl("span","gx-tx",g.sh));
+      if(g.steps.length&&g.l!=="lock"&&g.l!=="park"){ const c=gEl("span","gx-cnt",(GS.open[g.id]?"▾ ":"▸ ")+g.steps.length); c.onclick=e=>{ e.stopPropagation(); GS.open[g.id]=GS.open[g.id]?0:1; renderGoals(); }; gl.appendChild(c); }
+      gl.style.left=GX.gl+"px"; gl.style.top=ly+"px";
+      gl.onclick=()=>{ GS.sel={t:"g",id:g.id}; GS.edit=false; if(g.steps.length) GS.open[g.id]=1; renderGoals(); };
+      gl.onkeydown=e=>{ if(e.key==="Enter") gl.onclick(); };
+      cv.appendChild(gl);
+      if(GS.open[g.id]&&g.l!=="lock"&&g.l!=="park"){ const gr=GX.gl+gl.offsetWidth, items=g.steps.map(x=>({x})).concat([{add:1}]), top=ly-(items.length-1)*GX_STH/2;
+        items.forEach((it,i)=>{ const yy=top+i*GX_STH;
+          if(it.add){ const a=gEl("button","gx-n gx-add","＋ Крок"); a.type="button"; a.style.left=GX.st+"px"; a.style.top=yy+"px"; a.onclick=()=>gAddStep(g); cv.appendChild(a); P+=gCurve(gr,ly,GX.st,yy,s.c,"dim"); return; }
+          const st=it.x, ss=GS.sel&&GS.sel.t==="st"&&GS.sel.id===st.id, sn=gIsNow(g,st);
+          P+=gCurve(gr,ly,GX.st,yy,s.c,(ss||sn?"hi":"")+(dim?" dim":""));
+          const d=gEl("div","gx-n gx-st"+(ss?" sel":"")+(st.st===1?" done":"")+(sn?" now":"")+(dim?" dim":"")); d.dataset.stid=st.id; d.setAttribute("role","button"); d.tabIndex=0;
+          d.appendChild(gEl("span","",G_ST[st.st||0])); d.appendChild(gEl("span","gx-tx",st.t)); d.appendChild(gEl("span","gx-dt",st.d||"—"));
+          d.style.left=GX.st+"px"; d.style.top=yy+"px"; d.onclick=()=>{ GS.sel={t:"st",id:st.id}; GS.edit=false; renderGoals(); }; cv.appendChild(d); }); }
+      gy+=b.h; }); });
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("class","gx-svg"); svg.setAttribute("width",GX.st+320); svg.setAttribute("height",H); svg.innerHTML=P; cv.prepend(svg);
+  cv.style.width=(GX.st+320)+"px";
+}
+function gCrumbs(parts){ const d=gEl("div","gx-bc"); parts.forEach((p,i)=>{ if(i) d.appendChild(document.createTextNode("›")); const b=gEl(p.go?"button":"span",i===parts.length-1?"cur":"",p.t); if(p.go){ b.type="button"; b.onclick=p.go; } d.appendChild(b); }); return d; }
+const gGo=sel=>()=>{ GS.sel=sel; GS.edit=false; renderGoals(); };
+function gSw(on,f){ const b=gEl("button","gx-sw"+(on?" on":"")); b.type="button"; b.setAttribute("role","switch"); b.setAttribute("aria-checked",on); b.onclick=f; return b; }
+function gTg(ico,t,sm,on,f,id){ const r=gEl("div","gx-tgr"); r.appendChild(gEl("span","",ico)); const d=gEl("div"); d.appendChild(document.createTextNode(t)); d.appendChild(gEl("small","",sm)); r.appendChild(d); const s=gSw(on,f); if(id) s.id=id; r.appendChild(s); return r; }
+function gLab(t,btn){ const l=gEl("div","gx-lab",t); if(btn){ const b=gEl("button","",btn[0]); b.type="button"; b.onclick=btn[1]; if(btn[2]) b.id=btn[2]; l.appendChild(b); } return l; }
+function gRow(ico,lv,tx,on,extra){ const r=gEl("button","gx-row"); r.type="button"; if(ico!=null) r.appendChild(gEl("span","",ico)); if(lv!=null) r.appendChild(gEl("span","gx-lv",lv)); r.appendChild(gEl("span","gx-tx",tx)); if(extra) r.appendChild(gEl("span","gx-lv gx-acc",extra)); r.appendChild(gEl("span","gx-gt","›")); r.onclick=on; return r; }
+function gStsUI(o){ const w=gEl("div","gx-sts"); G_ST.forEach((e,i)=>{ const b=gEl("button",(o.st||0)===i?"on":""); b.type="button"; b.setAttribute("aria-pressed",(o.st||0)===i); b.appendChild(gEl("span","",e)); b.appendChild(document.createTextNode(G_STN[i])); b.onclick=()=>gSetSt(o,i); w.appendChild(b); }); return w; }
+function gPanel(pn,sel){
+  pn.innerHTML="";
+  if(!sel){ pn.appendChild(gEl("div","gx-none","Тапни сферу, ціль або крок")); gGoneUI(pn);
+    if(GS.paste) gPasteUI(pn); else { const b=gEl("button","gx-btn g gx-pb","📋 Вставити блок"); b.type="button"; b.onclick=()=>{ GS.paste=true; renderGoals(); }; pn.appendChild(b); } return; }
+  const root={t:"🎯 "+((gData().core||{}).y||"Цілі"),go:gGo(null)};
+  if(sel.t==="s"){ const s=gSph(sel.id); if(!s){ GS.sel=null; return gPanel(pn,null); } const gs=gSorted(s.id), f=gFocus().includes(s.id);
+    pn.appendChild(gCrumbs([root,{t:s.e+" "+s.n}])); pn.appendChild(gEl("h2","gx-h",s.e+" "+s.n));
+    const tags=gEl("div","gx-tags"); tags.appendChild(gEl("span","","цілей: "+gs.length)); if(f) tags.appendChild(gEl("span","a","⭐ у фокусі")); pn.appendChild(tags);
+    pn.appendChild(gTg("⭐","Сфера у фокусі","одночасно не більше 2",f,()=>gToggleFocus(s.id),"gxFocSw"));
+    pn.appendChild(gLab("ЦІЛІ СФЕРИ",["＋ Ціль",()=>gAddGoal(s.id),"gxAddGoal"]));
+    gs.forEach(g=>pn.appendChild(gRow(g.l==="lock"||g.l==="park"?"":G_ST[g.st||0],g.no||gLv(g.l),g.sh,gGo({t:"g",id:g.id}))));
+    return; }
+  if(sel.t==="g"){ const g=gItem(sel.id); if(!g){ GS.sel=null; return gPanel(pn,null); } const s=gSph(g.s)||{e:"",n:"—",c:"#56646F"};
+    const up=G_UP[g.l]?gItems().filter(x=>x.s===g.s&&G_UP[x.l]&&x.l!=="q2"&&G_ORD[x.l]>G_ORD[g.l]).sort((a,b)=>G_ORD[a.l]-G_ORD[b.l]):[];
+    const parts=[root,{t:s.e+" "+s.n,go:gGo({t:"s",id:g.s})}].concat(up.slice().reverse().map(x=>({t:gLv(x.l),go:gGo({t:"g",id:x.id})})),[{t:(g.no?g.no+" ":"")+gLv(g.l)}]);
+    pn.appendChild(gCrumbs(parts));
+    if(GS.edit){ pn.appendChild(gEl("h2","gx-h","✎ Змінити ціль")); const ed=gEl("div","gx-ed"); pn.appendChild(ed);
+      const fld=(lab,el)=>{ ed.appendChild(gEl("label","",lab)); ed.appendChild(el); return el; };
+      const iSh=fld("КОРОТКО НА КАРТІ",gEl("input")); iSh.maxLength=24; iSh.value=g.sh; iSh.id="gxESh";
+      const iT=fld("ПОВНА НАЗВА",gEl("input")); iT.value=g.t||""; iT.id="gxET";
+      const iL=fld("РІВЕНЬ",gEl("select")); [["q","Q1"],["y",gYear()],["3y","3 роки"],["q2","Q2 резерв"],["lock","🔒 недоторканне"],["park","🅿️ паркінг"]].forEach(([v,t])=>{ const o=gEl("option","",t); o.value=v; iL.appendChild(o); }); iL.value=g.l; iL.id="gxEL";
+      const iD=fld("ТЕРМІН",gEl("input")); iD.value=g.d||""; iD.id="gxED";
+      const iK=fld("ГОТОВО, ЯКЩО",gEl("textarea")); iK.value=g.k||""; iK.id="gxEK";
+      const b=gEl("div","gx-b"); ed.appendChild(b);
+      const ok=gEl("button","gx-btn","Зберегти"); ok.type="button"; ok.id="gxEOk"; ok.onclick=()=>{ g.sh=iSh.value.trim().slice(0,24)||g.sh; g.t=iT.value.trim()||g.t; g.l=iL.value; g.d=iD.value.trim()||"—"; g.k=iK.value.trim(); if(!gVis(g)){ GS.f="all"; if(g.l==="lock") GS.lock=true; if(g.l==="park") GS.park=true; } GS.edit=false; save(); gToast("Ціль змінено"); renderGoals(); };
+      const no=gEl("button","gx-btn g","Скасувати"); no.type="button"; no.onclick=()=>{ GS.edit=false; renderGoals(); };
+      const del=gEl("button","gx-btn g gx-del","Видалити"); del.type="button"; del.id="gxEDel"; del.onclick=()=>{ if(del.dataset.c) gDelGoal(g); else { del.dataset.c=1; del.textContent="Точно видалити?"; } };
+      b.appendChild(ok); b.appendChild(no); b.appendChild(del); ed.appendChild(gEl("div","gx-hint","Стара версія не зберігається — лише нова.")); return; }
+    pn.appendChild(gEl("h2","gx-h",g.t||g.sh));
+    const tags=gEl("div","gx-tags"); tags.appendChild(gEl("span","",(g.l==="park"?"повернутись ":g.l==="lock"?"":"до ")+(g.d||"—"))); tags.appendChild(gEl("span","a",(g.no?g.no+" ":"")+gLv(g.l))); if(gIsNow(g)) tags.appendChild(gEl("span","a","🎯 зараз")); pn.appendChild(tags);
+    pn.appendChild(gLab("ГОТОВО, ЯКЩО",["✎ Змінити",()=>{ GS.edit=true; renderGoals(); },"gxEdit"])); pn.appendChild(gEl("div","gx-box gx-cr",g.k||"—"));
+    if(up.length){ pn.appendChild(gLab("НАВІЩО (ЦІЛЬ ВИЩЕ)")); up.forEach(x=>pn.appendChild(gRow(null,gLv(x.l),x.sh,gGo({t:"g",id:x.id})))); }
+    if(g.l==="park"){ pn.appendChild(gLab("ПАРКІНГ")); const bx=gEl("div","gx-box","Повернутись: "+(g.d||"—")); const b=gEl("button","gx-btn","▶ Взяти в Q1"); b.type="button"; b.id="gxUnpark"; b.onclick=()=>{ g.l="q"; g.d="31.03"; GS.f="q"; save(); gToast("Ціль узята в Q1"); renderGoals(); }; const bw=gEl("div","gx-b"); bw.appendChild(b); bx.appendChild(bw); pn.appendChild(bx); }
+    else if(g.l==="lock"){ pn.appendChild(gLab("НЕДОТОРКАННЕ")); pn.appendChild(gEl("div","gx-box","Без статусу — виконується щотижня в рутині.")); }
+    else { const lb=gLab("КРОКИ "+g.steps.filter(x=>x.st===1).length+" з "+g.steps.length,["＋ Крок",()=>gAddStep(g),"gxAddStep"]); pn.appendChild(lb);
+      if(!g.steps.length) pn.appendChild(gEl("div","gx-hint","Розбий ціль на 2–4 кроки — вони з'являться гілками на карті."));
+      g.steps.forEach(x=>pn.appendChild(gRow(G_ST[x.st||0],x.d||"—",x.t,gGo({t:"st",id:x.id}),gIsNow(g,x)?"ЗАРАЗ":null)));
+      pn.appendChild(gLab("СТАТУС")); pn.appendChild(gStsUI(g)); }
+    pn.appendChild(gLab("ФОКУС"));
+    if(g.l!=="lock"&&g.l!=="park") pn.appendChild(gTg("🎯","Працюю зараз","лише одна ціль або крок",gIsNow(g),()=>gSetNow(g.id,null),"gxNowSw"));
+    pn.appendChild(gTg("⭐","Сфера «"+s.n+"» у фокусі","до 2 сфер",gFocus().includes(g.s),()=>gToggleFocus(g.s),"gxFocSw"));
+    return; }
+  const [g,st]=gStep(sel.id); if(!st){ GS.sel=null; return gPanel(pn,null); } const s=gSph(g.s)||{e:"",n:"—"};
+  pn.appendChild(gCrumbs([root,{t:s.e+" "+s.n,go:gGo({t:"s",id:g.s})},{t:(g.no?g.no+" ":"")+gLv(g.l),go:gGo({t:"g",id:g.id})},{t:"крок"}]));
+  if(GS.edit){ pn.appendChild(gEl("h2","gx-h","✎ Крок")); const ed=gEl("div","gx-ed"); pn.appendChild(ed);
+    ed.appendChild(gEl("label","","НАЗВА")); const iT=gEl("input"); iT.maxLength=40; iT.value=st.t; iT.id="gxST"; ed.appendChild(iT);
+    ed.appendChild(gEl("label","","ДО")); const iD=gEl("input"); iD.placeholder="ДД.ММ"; iD.value=st.d==="—"?"":(st.d||""); iD.id="gxSD"; ed.appendChild(iD);
+    const b=gEl("div","gx-b"); ed.appendChild(b);
+    const ok=gEl("button","gx-btn","Зберегти"); ok.type="button"; ok.id="gxSOk"; ok.onclick=()=>{ st.t=iT.value.trim().slice(0,40)||st.t; st.d=iD.value.trim()||"—"; GS.edit=false; save(); renderGoals(); };
+    const no=gEl("button","gx-btn g","Скасувати"); no.type="button"; no.onclick=()=>{ GS.edit=false; renderGoals(); };
+    const del=gEl("button","gx-btn g gx-del","Видалити"); del.type="button"; del.id="gxSDel"; del.onclick=()=>{ if(del.dataset.c) gDelStep(g,st); else { del.dataset.c=1; del.textContent="Точно видалити?"; } };
+    b.appendChild(ok); b.appendChild(no); b.appendChild(del); return; }
+  pn.appendChild(gEl("h2","gx-h",st.t));
+  const tags=gEl("div","gx-tags"); tags.appendChild(gEl("span","","до "+(st.d||"—"))); tags.appendChild(gEl("span","a","крок до «"+g.sh+"»")); pn.appendChild(tags);
+  pn.appendChild(gLab("СТАТУС",["✎ Змінити",()=>{ GS.edit=true; renderGoals(); },"gxEdit"])); pn.appendChild(gStsUI(st));
+  pn.appendChild(gLab("ФОКУС")); pn.appendChild(gTg("🎯","Працюю зараз","лише одна ціль або крок",gIsNow(g,st),()=>gSetNow(g.id,st.id),"gxNowSw"));
+  pn.appendChild(gLab("ЦІЛЬ")); pn.appendChild(gRow(G_ST[g.st||0],null,g.t||g.sh,gGo({t:"g",id:g.id})));
+}
+/* ---- iPhone / вікно до 1100: список ---- */
+function gList(box){
+  const F=gFocus();
+  const relOf=sel=>!sel?null:sel.t==="g"?sel.id:sel.t==="st"?(gStep(sel.id)[0]||{}).id:null;
+  let shown=false;   // деталі — лише під першим входженням цілі (вона може бути і в Q1, і в сфері)
+  const row=(g,showSph)=>{ const s=gSph(g.s)||{c:"#56646F",n:""}, w=gEl("div","gx-li"), r=gEl("div","gx-lr"+(relOf(GS.sel)===g.id?" open":"")+(g.st===1?" done":""));
+    if(showSph&&F.includes(g.s)){ const m=gEl("i","gx-mk"); m.style.background=s.c; r.appendChild(m); }
+    if(g.l!=="lock"&&g.l!=="park"){ const b=gEl("button","gx-lst",G_ST[g.st||0]); b.type="button"; b.setAttribute("aria-label","Статус: "+G_STN[g.st||0]); b.onclick=e=>{ e.stopPropagation(); gSetSt(g,((g.st||0)+1)%3); }; r.appendChild(b); }
+    else r.appendChild(gEl("span","gx-lst ro",g.l==="lock"?"🔒":"🅿️"));
+    const tx=gEl("button","gx-ltx"); tx.type="button"; tx.appendChild(gEl("span","gx-lv",g.no||gLv(g.l))); tx.appendChild(gEl("span","gx-tx",g.sh)); tx.appendChild(gEl("span","gx-ld",(g.l==="park"?"↩ ":g.l==="lock"?"":"до ")+(g.d||"—")));
+    tx.onclick=()=>{ GS.sel=relOf(GS.sel)===g.id?null:{t:"g",id:g.id}; GS.edit=false; renderGoals(); }; r.appendChild(tx); w.appendChild(r);
+    if(relOf(GS.sel)===g.id&&!shown){ shown=true; const d=gEl("div","gx-ldet"); gPanel(d,GS.sel); w.appendChild(d); }
+    return w; };
+  const q=gEl("section","card gx-lq"); q.appendChild(gEl("h3","gx-lh","Q1 "+gYear()));
+  gItems().filter(x=>x.l==="q"||x.l==="q2").sort((a,b)=>(G_ORD[a.l]-G_ORD[b.l])||String(a.no||"").localeCompare(String(b.no||""))).forEach(g=>q.appendChild(row(g,true)));
+  box.appendChild(q);
+  gSpheres().slice().sort((a,b)=>(F.includes(b.id)?1:0)-(F.includes(a.id)?1:0)).forEach(s=>{ const f=F.includes(s.id), open=GS.mx[s.id]!==undefined?GS.mx[s.id]:f;
+    const c=gEl("section","card gx-ls"+(open?" open":"")); c.style.setProperty("--c",s.c);
+    const h=gEl("div","gx-lsh"); const hb=gEl("button","gx-lsb"); hb.type="button"; hb.setAttribute("aria-expanded",open); hb.appendChild(gEl("span","",s.e+" "+s.n)); hb.appendChild(gEl("span","gx-lv",gSorted(s.id).length+" "+(open?"▾":"▸")));
+    hb.onclick=()=>{ GS.mx[s.id]=!open; renderGoals(); }; h.appendChild(hb);
+    const st=gEl("button","gx-star"+(f?" on":""),"⭐"); st.type="button"; st.setAttribute("aria-label",(f?"Прибрати з фокусу: ":"У фокус: ")+s.n); st.onclick=()=>gToggleFocus(s.id); h.appendChild(st); c.appendChild(h);
+    if(open) gSorted(s.id).forEach(g=>c.appendChild(row(g,false)));
+    box.appendChild(c); });
+  const pb=gEl("div","gx-lfoot"); gGoneUI(pb); if(GS.paste) gPasteUI(pb); else { const b=gEl("button","gx-btn g gx-pb","📋 Вставити блок"); b.type="button"; b.onclick=()=>{ GS.paste=true; renderGoals(); }; pb.appendChild(b); } box.appendChild(pb);
+}
+let gRz=null; window.addEventListener("resize",()=>{ clearTimeout(gRz); gRz=setTimeout(()=>{ if($("viewGoals")&&!$("viewGoals").hidden) renderGoals(); },200); });
 
 /* ---------- boot: runs only after every definition above exists ---------- */
 if(bootFresh) state=newUserState();
