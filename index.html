@@ -416,6 +416,17 @@ details.backup summary{cursor:pointer;font-family:var(--fd);font-weight:500;font
 .l0{background:var(--grid);box-shadow:inset 0 0 0 1px var(--line)}
 .l1{background:#9FE1CB}.l2{background:#5DCAA5}.l3{background:#1D9E75}.l4{background:#0F6E56}
 .p0{background:var(--grid);box-shadow:inset 0 0 0 1px var(--line)}
+/* v58: карта сну */
+:root{--sm0:#8D9BA8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sm0:#4A5865}}
+:root[data-theme="dark"]{--sm0:#4A5865}
+.s0{background:var(--sm0)}.s1{background:#C0413A}.s2{background:#E2B93B}.s3{background:#5DCAA5}.s4{background:#1D9E75}
+.hm button.sx{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+#hmSeg{align-self:center}#hmSeg button{color:var(--ink)}#hmSeg button[aria-pressed="true"]{color:var(--sheet)}
+#hmSeg[hidden],.hm-mo[hidden]{display:none}
+.hm-mo{display:flex;gap:8px;margin-top:12px}
+.hm-mo div{flex:1 1 0;min-width:0;max-width:200px;background:var(--paper);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--muted)}
+.hm-mo b{display:block;color:var(--ink);font-size:17px;font-weight:600}
 .p1{background:#E1F5EE}.p2{background:#9FE1CB}.p3{background:#5DCAA5}.p4{background:#1D9E75}.p5{background:#0F6E56}.p6{background:#04342C}
 .hm-f{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
 .hm-day{font-size:13px;color:var(--muted);min-height:18px}
@@ -1564,10 +1575,11 @@ div.tl-b{cursor:default}
   </section>
 
   <section class="card" id="heatCard">
-    <div class="hm-h"><h2 style="margin:0">Активність</h2><span id="hmStats"></span></div>
+    <div class="hm-h"><h2 style="margin:0" id="hmTitle">Активність</h2><div class="seg" id="hmSeg" role="group" aria-label="Що показує карта" hidden><button type="button" data-m="a">Активність</button><button type="button" data-m="s">🌙 Сон</button></div><span id="hmStats"></span></div>
     <div class="hm-wrap" id="hmWrap"><div class="hm" id="hm"></div></div>
     <div class="hm-f"><div class="hm-day" id="hmDay"></div>
       <div class="hm-legend" id="hmLegend">менше <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> більше</div></div>
+    <div class="hm-mo" id="hmMonths" hidden></div>
   </section>
 
   </div><!-- /viewGrid -->
@@ -1781,10 +1793,12 @@ const wk=()=>isoWeek(weekStart);
 
 /* ---------- state ---------- */
 function ensureRoutine(){ if(!state.routine||!Array.isArray(state.routine.items)) state.routine={items:[],log:(state.routine&&state.routine.log)||{},water:{},v:2}; state.routine.log=state.routine.log||{}; }
-const APP_VERSION=57, APP_DATE="20.12.2026";
+const APP_VERSION=58, APP_DATE="25.12.2026";
 const SCHEMA=5;
 /* what's new: "for" = all | grid | diary */
 const CHANGELOG=[
+ {v:58,date:"25.12.2026",items:[
+   {t:"🌙 Карта сну: на картці „Активність“ перемкни на „Сон“ — усі ночі кольором і частка ночей від цілі за місяцями. Історія сну тепер не стирається.",for:"grid"}]},
  {v:57,date:"20.12.2026",items:[
    {t:"🎯 Цілі: нова вкладка з деревом цілей — сфери, рівні (3 роки · 2027 · Q1), кроки. Познач ⭐ до 2 сфер у фокусі й одну ціль „зараз“. Цілі вставляються блоком з файлу.",for:"grid"}]},
  {v:56,date:"10.12.2026",items:[
@@ -1896,6 +1910,7 @@ function normalize(){
       if(!state.dayStat[d]) state.dayStat[d]={t3:Math.min(3,cnt(state.top3&&state.top3[d])),q:Math.min(2,cnt(state.quick&&state.quick[d])),t3n:((state.top3&&state.top3[d])||[]).length,qn:((state.quick&&state.quick[d])||[]).length}; });
   }
   ["top3","quick","mplan","daily","t3offer"].forEach(k=>{ const o=state[k]; if(o&&typeof o==="object") Object.keys(o).forEach(d=>{ if(d<lim) delete o[d]; }); });
+  sleepHistKeep();   // v58: ночі, старші за 20 днів, копіюються в sleepHist до чистки
   Object.keys(state.routine.sleep).forEach(d=>{ if(d<lim) delete state.routine.sleep[d]; });
   if(state.counter&&typeof state.counter==="object"&&state.counter.days&&typeof state.counter.days==="object"){   // v52: лічильник — лише останні 400 днів
     const o4=new Date(); o4.setDate(o4.getDate()-400); const l4=dayKey(o4); Object.keys(state.counter.days).forEach(d=>{ if(d<l4) delete state.counter.days[d]; }); }
@@ -3113,7 +3128,23 @@ const hm2min=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||"");return m?(+m[1])*60+(
 const min2hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");};
 const sleepRec=k=>((state.routine.sleep||{})[k])||{};
 const sleepCfg=()=>Object.assign({goal:420,fall:15,wake:"08:00"},state.routine.sleepCfg||{});
-function sleepMin(k){ const r=sleepRec(k), b=hm2min(r.bed), u=hm2min(r.up); if(b==null||u==null) return null; let d=u-b; if(d<=0) d+=1440; return d>960?null:d; }
+function sleepDur(r){ const b=hm2min(r.bed), u=hm2min(r.up); if(b==null||u==null) return null; let d=u-b; if(d<=0) d+=1440; return d>960?null:d; }
+const sleepMin=k=>sleepDur(sleepRec(k));
+/* v58: історія сну для карти — state.sleepHist={"РРРР-ММ-ДД":"ліг-встав"}, без терміну. Її читає лише карта сну. */
+const shPack=r=>r&&(r.bed||r.up)?(r.bed||"")+"-"+(r.up||""):"";
+function shAdd(k,r){ const v=shPack(r); if(!v) return false; if(!state.sleepHist||typeof state.sleepHist!=="object") state.sleepHist={}; if(state.sleepHist[k]) return false; state.sleepHist[k]=v; return true; }
+function sleepHistKeep(){ const d=new Date(); d.setDate(d.getDate()-20); const l=dayKey(d), S_=state.routine.sleep; Object.keys(S_).forEach(k=>{ if(k<l) shAdd(k,S_[k]); }); }
+function shRec(k){ const r=sleepRec(k); if(r.bed||r.up) return r; const p=String((state.sleepHist||{})[k]||"").split("-"); return {bed:p[0]||"",up:p[1]||""}; }
+// одноразово: ночі, які вже стерлися з routine.sleep, але ще є у власних хмарних копіях
+let shTried=false;
+async function sleepHistRestore(){
+  if(shTried||state.sleepHistV||!sleepOn()||!sb||!session||legacy||writesBlocked||!getBase()) return;
+  shTried=true; const me=uid();
+  let r; try{ r=await sb.from("planner_backups").select("day,s:data->routine->sleep").eq("user_id",me).order("day",{ascending:true}); }catch(e){ r={error:e}; }
+  if(!r||r.error||!Array.isArray(r.data)||!session||uid()!==me||state.sleepHistV) return;   // помилка → прапорця немає, спроба при наступному запуску
+  r.data.forEach(b=>{ const N=b&&b.s; if(N&&typeof N==="object") Object.keys(N).forEach(k=>{ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&!shPack(sleepRec(k))) shAdd(k,N[k]); }); });
+  state.sleepHistV=1; save(); if(hmMode()==="s") renderHist();
+}
 const sleepDone=k=>{const m=sleepMin(k);return m!=null&&m>=360;};
 const fmtDur=m=>Math.floor(m/60)+" г "+String(m%60).padStart(2,"0")+" хв";
 const bedOnTime=t=>{const m=hm2min(t);return m!=null&&(m<=30||m>=1080);};
@@ -3123,7 +3154,7 @@ function setSleep(k,f,v){
   state.routine.sleep=state.routine.sleep||{}; const r=state.routine.sleep[k]=state.routine.sleep[k]||{};
   if(v) r[f]=v; else delete r[f];
   if(!Object.keys(r).length) delete state.routine.sleep[k];
-  save(); renderRoutine();
+  save(); renderRoutine(); if(hmMode()==="s") renderHist();
 }
 function sleepWeek(){
   const out=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=dayKey(d); out.push({k,wd:["нд","пн","вт","ср","чт","пт","сб"][d.getDay()],m:sleepMin(k)}); }
@@ -3188,7 +3219,7 @@ function renderSleep(list,k){
   const cw=calc.querySelector(".cw"), cg=calc.querySelector(".cg"), cf=calc.querySelector(".cf");
   cw.value=cfg.wake; [360,390,420,450,480,510,540].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=(v/60).toString().replace(".",",")+" год";if(v===cfg.goal)o.selected=true;cg.appendChild(o);});
   [0,10,15,20,30].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v+" хв";if(v===cfg.fall)o.selected=true;cf.appendChild(o);});
-  const setCfg=()=>{ const w=hm2min(cw.value); state.routine.sleepCfg={wake:w==null?cfg.wake:cw.value,goal:+cg.value,fall:+cf.value}; save(); renderRoutine(); };
+  const setCfg=()=>{ const w=hm2min(cw.value); state.routine.sleepCfg={wake:w==null?cfg.wake:cw.value,goal:+cg.value,fall:+cf.value}; save(); renderRoutine(); if(hmMode()==="s") renderHist(); };
   cw.onchange=setCfg; cg.onchange=setCfg; cf.onchange=setCfg;
   const wm=hm2min(cfg.wake), opts=calc.querySelector(".sp-opts");
   [cfg.goal-60,cfg.goal,cfg.goal+60].filter(g=>g>=300).forEach(g=>{
@@ -3634,7 +3665,28 @@ function hmStreaks(){
   for(const x=new Date(s0);x<=today;x.setDate(x.getDate()+1)){ if(dayActivity(x).total>0){run++;best=Math.max(best,run);} else run=0; }
   return {cur,best};
 }
+/* v58: карта сну — та сама сітка, інший вміст. Вибір — localStorage sitka9x9-hmmode (a|s) */
+let hmPick="a"; try{ if(localStorage.getItem("sitka9x9-hmmode")==="s") hmPick="s"; }catch(e){}
+const hmMode=()=>sleepOn()?hmPick:"a";
+const smH=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0"), smG=m=>m%60?smH(m):String(m/60);
+const smCls=(m,g)=>m<g-60?"s1":m<g?"s2":m<g+60?"s3":"s4";
+function smNights(){ const t=todayStr(), K=new Set(Object.keys((state.routine&&state.routine.sleep)||{}).concat(Object.keys(state.sleepHist||{})));
+  return [...K].filter(k=>k<=t&&shPack(shRec(k))).sort().map(k=>({k,m:sleepDur(shRec(k))})); }
+function smHead(){   // шапка, підсумок, легенда, плитки місяців
+  const g=sleepCfg().goal, all=smNights().filter(x=>x.m!=null), ok=all.filter(x=>x.m>=g).length;
+  $("hmStats").innerHTML=all.length?"від "+smG(g)+" год: <b>"+ok+" з "+all.length+"</b> · сер. <b>"+smH(Math.round(all.reduce((a,x)=>a+x.m,0)/all.length))+"</b>":"ще немає записів сну";
+  $("hmLegend").innerHTML='<i class="s0"></i>немає <i class="s1"></i>&lt;'+smG(g-60)+' <i class="s2"></i>'+smG(g-60)+"–"+smG(g)+' <i class="s3"></i>'+smG(g)+"–"+smG(g+60)+' <i class="s4"></i>'+smG(g+60)+"+ год";
+  const M={}; all.forEach(x=>{ const q=x.k.slice(0,7), o=M[q]=M[q]||[0,0]; o[1]++; if(x.m>=g) o[0]++; });
+  const box=$("hmMonths"), keys=Object.keys(M).sort().slice(window.innerWidth>=1100?-12:-3); box.hidden=!keys.length;
+  box.innerHTML=keys.map(q=>"<div>"+["Січ","Лют","Бер","Кві","Тра","Чер","Лип","Сер","Вер","Жов","Лис","Гру"][+q.slice(5)-1]+"<b>"+Math.round(M[q][0]/M[q][1]*100)+"%</b>"+M[q][0]+" з "+M[q][1]+"</div>").join("");
+}
+function smText(k){ const r=shRec(k), m=sleepDur(r), g=sleepCfg().goal, b=esc(r.bed||""), u=esc(r.up||"");
+  if(m!=null) return "<b>"+smH(m)+"</b> · "+b+"–"+u+" · "+(m>=g?"+":"−")+Math.abs(m-g)+" хв";
+  return b&&u?"перевір час: "+b+" → "+u:b?"ліг "+b+", підйом не записано":u?"встав "+u+", «ліг» не записано":"не записано"; }
+$("hmSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{ if(hmPick===b.dataset.m) return; hmPick=b.dataset.m; try{ localStorage.setItem("sitka9x9-hmmode",hmPick); }catch(e){}
+  const w=$("hmWrap"), x=w.scrollLeft; renderHist(); if(w._user) w.scrollLeft=x; });
 function hmDetail(d){
+  if(hmMode()==="s"){ $("hmDay").innerHTML=DAY_SHORT[(d.getDay()+6)%7]+", "+d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+": "+smText(dayKey(d)); return; }
   if(normMode()){ const n=dayNorm(d);
     $("hmDay").innerHTML=DAY_SHORT[(d.getDay()+6)%7]+", "+d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+": <b>"+n.pct+"%</b> · рутина "+n.rs.done+"/"+n.rs.tot+(top5On()?" · Топ-5 "+(n.t3+n.q)+"/5":" · Топ-3 "+n.t3+"/3 · швидкі "+n.q+"/2")+"";
     return; }
@@ -3649,6 +3701,8 @@ function renderHist(){
   const wrapW=($("hmWrap").clientWidth||340)-26; const WEEKS=Math.max(26,Math.min(53,Math.floor(wrapW/19))), start=mondayOf(today); start.setDate(start.getDate()-(WEEKS-1)*7);
   const lab=document.createElement("span"); lab.className="dl"; box.appendChild(lab);
   ["Пн","","Ср","","Пт","","Нд"].forEach(t=>{const e=document.createElement("span");e.className="dl";e.textContent=t;box.appendChild(e);});
+  const SM=hmMode()==="s", son=sleepOn(), smFrom=SM?(smNights()[0]||{}).k:null, smGoal=SM?sleepCfg().goal:0;
+  $("hmTitle").hidden=son; $("hmSeg").hidden=!son; $("hmSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.m==="s")===SM)); if(!SM) $("hmMonths").hidden=true;
   let prevM=null, weekSum=0, weekN=0; const curW=isoWeek(today), NM=normMode();
   for(let c=0;c<WEEKS;c++){
     const ws=new Date(start); ws.setDate(ws.getDate()+c*7);
@@ -3662,7 +3716,10 @@ function renderHist(){
       const b=document.createElement("button"); b.type="button";
       if(d>today){ b.className="fut"; b.tabIndex=-1; b.setAttribute("aria-hidden","true"); box.appendChild(b); continue; }
       const k=dayKey(d);
-      if(NM){
+      if(SM){
+        const m=sleepDur(shRec(k)), lbl=d.toLocaleDateString("uk-UA",{day:"numeric",month:"short"})+": "+(m==null?"сон не записано":smH(m));
+        b.className=(m!=null?smCls(m,smGoal):smFrom&&k>=smFrom?"s0":"sx")+(hmSel===k?" sel":""); b.setAttribute("aria-label",lbl); b.title=lbl;
+      } else if(NM){
         const n=dayNorm(d); if(isoWeek(d)===curW){ weekSum+=n.pct; weekN++; }
         b.className="p"+n.lvl+(hmSel===k?" sel":"");
         const lbl=d.toLocaleDateString("uk-UA",{day:"numeric",month:"short"})+": "+n.pct+"%";
@@ -3678,9 +3735,9 @@ function renderHist(){
     }
   }
   const cs=Math.max(12,Math.min(22,Math.floor(wrapW/WEEKS)-3)); box.style.setProperty("--cs",cs+"px");
-  const st=hmStreaks();
+  if(SM) smHead(); else { const st=hmStreaks();
   $("hmStats").innerHTML="серія <b>"+st.cur+" дн.</b> · найдовша "+st.best+" · цей тиждень "+(NM?(weekN?Math.round(weekSum/weekN):0)+"%":weekSum);
-  $("hmLegend").innerHTML=NM?'0% <i class="p0"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i><i class="p6"></i> 100%':'менше <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> більше';
+  $("hmLegend").innerHTML=NM?'0% <i class="p0"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i><i class="p6"></i> 100%':'менше <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> більше'; }
   if(hmSel) hmDetail(new Date(hmSel+"T00:00")); else hmDetail(today);
   const wrap=$("hmWrap");
   if(!wrap._bound){ wrap._bound=true; wrap.addEventListener("scroll",()=>{ wrap._user=wrap.scrollLeft < wrap.scrollWidth-wrap.clientWidth-8; },{passive:true}); }
@@ -5308,7 +5365,7 @@ async function push(){
   maybeBackup(data,newRev);
 }
 var minChecked=false;
-async function pull(force){ if(!minChecked&&session){ minChecked=true; checkMinVersion(); setTimeout(()=>archiveMaybe(false),8000); } await pullInner(force); if(!$("syncDot").classList.contains("off")) lastSyncAt=Date.now(); if(!$("syncDot").classList.contains("off")){ syncResolved=true; maybeOnboard(); } }
+async function pull(force){ if(!minChecked&&session){ minChecked=true; checkMinVersion(); setTimeout(()=>archiveMaybe(false),8000); } await pullInner(force); if(!$("syncDot").classList.contains("off")) lastSyncAt=Date.now(); if(!$("syncDot").classList.contains("off")){ syncResolved=true; maybeOnboard(); sleepHistRestore(); } }
 async function pullInner(force){
   if(!sb||!session||pushing) return;
   if(pending&&!force) return;
