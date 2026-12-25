@@ -306,6 +306,33 @@ details summary{cursor:pointer;font-weight:600;margin-top:12px}
 .dur.quick{background:color-mix(in srgb,#2F8A78 18%,var(--sheet));border-color:transparent;color:var(--ink)}
 .rt-bar{height:6px;background:var(--grid);border-radius:999px;overflow:hidden;margin-bottom:6px}
 .rt-bar i{display:block;height:100%;width:0;background:#2F8A78;transition:width .3s}
+/* v59: 🧊 заморозка дня */
+:root{--ice:#8EC5EE;--ice-bg:#E4F1FB;--ice-line:#A6CBE6;--ice-ink:#1F5F8F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ice-bg:#1B3345;--ice-line:#365A73;--ice-ink:#8EC5EE}}
+:root[data-theme="dark"]{--ice-bg:#1B3345;--ice-line:#365A73;--ice-ink:#8EC5EE}
+#rtCard .now-h{align-items:center}#rtTitle{flex:1;min-width:0}
+.fz-btn{border:1px solid var(--ice-line);background:var(--ice-bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 13px;font:600 14px var(--fb);cursor:pointer;white-space:nowrap}
+.fz-btn[aria-expanded="true"]{border-color:var(--ice)}
+.fz-btn[hidden],#rtCount[hidden],.fz-j[hidden]{display:none}
+.fz-pan{border:1px solid var(--ice-line);background:var(--paper);border-radius:12px;padding:12px;margin:0 0 8px}
+.fz-st{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:10px}.fz-st i{font-style:normal;margin-left:2px}.fz-st i.e{opacity:.25;filter:grayscale(1)}
+.fz-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.fz-cal span{font-size:10px;color:var(--muted)}
+.fz-cal button{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;min-height:40px;padding:0;font:14px var(--fb);cursor:pointer}
+.fz-cal button:disabled{opacity:.3;cursor:default}.fz-cal .t{border-color:var(--acc)}.fz-cal .s{background:var(--ice);border-color:var(--ice);color:#0E2230;font-weight:600}.fz-cal button.f:disabled{opacity:1;background:var(--ice-bg);border-color:var(--ice)}
+.fz-od{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ice-ink);margin-top:8px}
+.fz-od input{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;min-height:40px;padding:0 8px;font:16px var(--fb);min-width:0}
+.fz-why{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fz-why button,.fz-why input{border:1px solid var(--ice-line);background:var(--ice-bg);color:var(--ink);border-radius:999px;min-height:42px;padding:0 13px;font:14px var(--fb)}
+.fz-why button{cursor:pointer}.fz-why input{background:var(--sheet);width:130px;font-size:16px}.fz-why :disabled{opacity:.4;cursor:default}
+.fz-hint{font-size:12px;color:var(--muted);margin-top:8px}
+.fz-up{display:flex;align-items:center;gap:8px;font-size:13px;background:var(--ice-bg);border-radius:10px;padding:4px 6px 4px 12px;margin:0 0 6px}.fz-up span{flex:1;min-width:0}
+.fz-lk{border:0;background:none;color:var(--ice-ink);min-height:40px;padding:0 8px;font:13px var(--fb);cursor:pointer}
+.fz-day{background:var(--ice-bg);border:1px solid var(--ice-line);border-radius:12px;padding:12px;margin:0 0 8px}.fz-day b{font-size:17px;overflow-wrap:anywhere}.fz-day p{margin:2px 0 0;font-size:13px;color:var(--muted)}.fz-day .fz-lk{padding:0}
+.rt-row.fz .rc{border-color:var(--ice-line)!important;background:var(--ice-bg)!important;cursor:default;font-size:13px}.rt-row.fz .rn{color:var(--muted)}
+.fz-j{background:var(--ice-bg);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:500;margin:0 0 10px}
+.fz-mv{margin:8px 0}.fz-go{width:100%;border:1px solid var(--ice-line);background:var(--ice-bg);color:var(--ink);border-radius:10px;min-height:44px;font:500 14px var(--fb);cursor:pointer}.fz-done{font-size:13px;color:var(--muted)}
+.hm button.fz{background:var(--ice);font-size:10px;line-height:1}.hm-legend i.fz,.rtc-leg i.fz,.mx-hc i.fz{background:var(--ice)}
+.rtc-b.fz{background:var(--ice);height:30%}.hx-bc i.fz{background:var(--ice);height:30%}
 /* v56: рутина заднім числом */
 .rt-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
 .rt-days button{position:relative;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 13px/1.15 var(--fb);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:4px 2px}
@@ -1494,7 +1521,8 @@ div.tl-b{cursor:default}
   <section class="card today-l" id="todayList" hidden aria-label="Задачі за днями"></section>
   <div class="now" id="nowPanel">
     <section class="now-card rt-card" id="rtCard">
-      <div class="now-h"><span id="rtTitle">Рутина сьогодні</span><b id="rtCount"></b></div>
+      <div class="now-h"><span id="rtTitle">Рутина сьогодні</span><button type="button" class="fz-btn" id="fzBtn" hidden></button><b id="rtCount"></b></div>
+      <div id="fzBox"></div>
       <div class="rt-night" id="rtNight" hidden></div>
       <div class="rt-days" id="rtDays" hidden role="group" aria-label="День рутини"></div>
       <div class="rt-past" id="rtPast" hidden></div>
@@ -1541,6 +1569,7 @@ div.tl-b{cursor:default}
     <div class="days" id="dayChips" role="tablist" aria-label="День тижня"></div>
     <div class="vj-panel" id="voicePanel" hidden></div>
     <h3 class="day-title" id="dayTitle"></h3>
+    <div class="fz-j" id="jFz" hidden></div>
     <div class="jgrid" id="jGrid">
     <div class="jcol">
     <label class="f" for="dGood">Що спрацювало</label>
@@ -1793,10 +1822,12 @@ const wk=()=>isoWeek(weekStart);
 
 /* ---------- state ---------- */
 function ensureRoutine(){ if(!state.routine||!Array.isArray(state.routine.items)) state.routine={items:[],log:(state.routine&&state.routine.log)||{},water:{},v:2}; state.routine.log=state.routine.log||{}; }
-const APP_VERSION=58, APP_DATE="25.12.2026";
+const APP_VERSION=59, APP_DATE="25.12.2026";
 const SCHEMA=5;
 /* what's new: "for" = all | grid | diary */
 const CHANGELOG=[
+ {v:59,date:"25.12.2026",items:[
+   {t:"🧊 Заморозка дня: у свято натисни 🧊 у „Рутині“, вибери день і причину. Серії збережуться, день не рахується пропуском. Запас: +1 кожні 14 днів, максимум 2.",for:"grid"}]},
  {v:58,date:"25.12.2026",items:[
    {t:"🌙 Карта сну: на картці „Активність“ перемкни на „Сон“ — усі ночі кольором і частка ночей від цілі за місяцями. Історія сну тепер не стирається.",for:"grid"}]},
  {v:57,date:"20.12.2026",items:[
@@ -2119,7 +2150,8 @@ const FEATURES=[
  {k:"grid",e:"🔲",n:"Сітка 9×9",d:"цілі й звички за опорами"},
  {k:"counter",e:"✦",n:"Лічильник днів",d:"особистий лічильник днів поспіль (видно лише тобі)",off:true},
  {k:"bored",e:"🎲",n:"Коли нудно",d:"список дрібниць і випадкова пропозиція",off:true},
- {k:"goals",e:"🎯",n:"Цілі",d:"карта цілей: сфери, рівні, фокус",off:true}
+ {k:"goals",e:"🎯",n:"Цілі",d:"карта цілей: сфери, рівні, фокус",off:true},
+ {k:"freeze",e:"🧊",n:"Заморозка дня",d:"вихідний без втрати серій",off:true}
 ];
 const ACCENTS=[["yellow","Жовтий","#E2B93B"],["rose","Рожевий","#D9668F"],["lilac","Бузковий","#8E6CCF"],["mint","М'ятний","#3BA88F"],["sky","Блакитний","#4A90D9"],["red","Червоний","#D2544B"]];
 const CAT_COLORS=["#2F8A78","#A9487A","#7556B3","#C9A227","#C2557A","#2F6FB0","#C0413A","#56646F","#7A6440","#3BA88F"];
@@ -2140,6 +2172,7 @@ function ensureSettings(){
 const S=()=>state.settings||{features:{},fields:{}};
 const feat=k=>{const s=S(); return !s.features||s.features[k]!==false;};
 const isDiary=()=>S().mode==="diary";
+const freezeOn=()=>{const f=S().features||{}; return feat("routine")&&(f.freeze===true||(f.freeze===undefined&&S().mode==="grid"));};   // v59
 const goalsOn=()=>{const f=S().features||{}; return f.goals===true||(f.goals===undefined&&S().mode==="grid");};   // v57
 const boredOn=()=>{const f=S().features||{}; return f.bored===true||(f.bored===undefined&&S().mode==="grid");};   // v55: у «Щоденнику» лише якщо увімкнено в ⚙️
 const counterOn=()=>{const f=S().features||{}; return S().mode==="grid"&&(f.counter===true||f.counter===undefined);};   // v52: лише «Сітка»
@@ -2276,6 +2309,7 @@ function renderTodayList(open){
     det.ontoggle=()=>{tdOpen[k]=det.open;};
     det.innerHTML='<summary><span></span> · '+items.length+'</summary>'; det.querySelector("summary span").textContent=label;
     if(!items.length) det.insertAdjacentHTML("beforeend",'<div class="empty">На сьогодні задач немає 🌿</div>');
+    if(k==="today"){ const z=fzMoveEl(); if(z) det.appendChild(z); }
     items.forEach(t=>det.appendChild(taskRow(t)));
     box.appendChild(det);
   });
@@ -2550,7 +2584,7 @@ function qToggle(t){
 }
 function t3Carry(){
   const k=todayStr(); state.top3=state.top3||{}; state.quick=state.quick||{}; state.t3offer=state.t3offer||{};
-  if(state.t3offer[k]) return null;
+  if(state.t3offer[k]||isFz(k)) return null;   // v59: у заморожений день не нагадувати
   const prev=Object.keys(state.top3).concat(Object.keys(state.quick)).filter(d=>d<k).sort().pop(); if(!prev) return null;
   const leftTop=t3Tasks(prev).filter(t=>!t.done&&!inDay(t)), leftQuick=qTasks(prev).filter(t=>!t.done&&!inDay(t));
   if(!leftTop.length&&!leftQuick.length) return null;
@@ -2790,6 +2824,7 @@ function renderTop5(){
       c.querySelector("button").onclick=()=>{t3Picking=t3Picking==="top"?null:"top"; renderTop3();}; grid.appendChild(c); }
   }
   box.appendChild(grid);
+  { const z=fzMoveEl(); if(z) box.appendChild(z); }
   if(t3Picking&&all.length<5) t5Picker(box);
   const hm_=homeMode(); if(hm_==="min"||hm_==="timeline"||hm_==="max") renderHomeAlt();
 }
@@ -2941,6 +2976,7 @@ function renderTasks(){
   const g=$("taskGroups"); g.innerHTML="";
   if(!open.length) g.innerHTML='<div class="empty">Задач немає. Додай першу вище.</div>';
   else if(!shownList.length) g.innerHTML='<div class="empty">Немає задач за цим фільтром.</div>';
+  { const z=fzMoveEl(); if(z) g.prepend(z); }
   QUADS.forEach((q,qi)=>{
     const list=shownList.filter(t=>quadrant(t)===qi); if(!list.length)return;
     const sec=document.createElement("div"); sec.className="grp";
@@ -3185,6 +3221,7 @@ function renderSleep(list,k){
   else if(r0.bed&&r0.up) sub="перевір час: "+r0.bed+" → "+r0.up;
   else if(r0.bed) sub="ліг "+r0.bed+" · ще не встав";
   else sub="ще не записано";
+  if(isFzSleep(k)) sub+=" · 🧊 не рахується";
   const row=document.createElement("div"); row.className="rt-row auto sleep-row"+(done?" done":"");
   row.innerHTML='<span class="ri">🌙</span><div class="rw"><span class="rn">Сон</span><div class="rsub"></div></div><span class="rs"></span><span class="autotag" title="Рахується автоматично">авто</span>';
   row.querySelector(".rsub").textContent=sub;
@@ -3275,16 +3312,59 @@ function migrateRoutineV2(){
   R.v=2; return true;
 }
 function rtToggle(id,k){ const L=state.routine.log; L[k]=L[k]||{}; if(L[k][id]) delete L[k][id]; else L[k][id]=true; if(!Object.keys(L[k]).length) delete L[k]; save(); renderRoutine(); }
+/* ---------- v59: 🧊 заморозка дня. state.routine.freeze={дата:{r:причина,at:день заморозки,mv:{ids,to}?}}. Заморожений день не рве серію й не додає; запас рахується щоразу з дат ---------- */
+const FZ_SINCE="2026-12-25", FZ_STEP=14, FZ_MAX=2, FZ_AHEAD=60, FZ_WHY=["Свято","День народження","Відпочинок"];
+const fzMap=()=>{ const f=state.routine&&state.routine.freeze; return f&&typeof f==="object"?f:null; };
+const isFz=k=>{ const f=fzMap(); return !!(f&&f[k]); };
+const fzWhy=k=>isFz(k)?String(fzMap()[k].r||"Відпочинок"):"";
+const fzAdd=(k,n)=>{ const d=new Date(k+"T12:00"); d.setDate(d.getDate()+n); return dayKey(d); };
+const isFzSleep=k=>!!fzMap()&&(isFz(k)||isFz(fzAdd(k,-1)));   // сон: ще й ніч після замороженого дня
+const fzNm=k=>{ const d=new Date(k+"T12:00"); return DAY_SHORT[(d.getDay()+6)%7].toLowerCase()+" "+k.slice(8)+"."+k.slice(5,7); };
+const fzGap=()=>Math.max(0,Math.round((new Date(todayStr()+"T12:00")-new Date(FZ_SINCE+"T12:00"))/864e5));
+function fzStock(){ const by={}, F=fzMap()||{}; Object.keys(F).forEach(k=>{ const a=F[k]&&F[k].at; if(a) by[a]=(by[a]||0)+1; });
+  let b=1; for(let i=0,n=fzGap();i<=n;i++){ if(i&&i%FZ_STEP===0) b=Math.min(FZ_MAX,b+1); b-=by[fzAdd(FZ_SINCE,i)]||0; } return Math.max(0,b); }
+const fzPlus=()=>{ const k=fzAdd(FZ_SINCE,(Math.floor(fzGap()/FZ_STEP)+1)*FZ_STEP); return k.slice(8)+"."+k.slice(5,7); };
+const fzNext=k=>{ do k=fzAdd(k,1); while(isFz(k)); return k; };
+let fzOpen=false, fzSel=null;
+function fzSet(k,why){ const t=todayStr(); why=String(why||"").trim().slice(0,20); if(!why||!k||k<t||k>fzAdd(t,FZ_AHEAD)||isFz(k)||fzStock()<1) return;
+  ensureRoutine(); if(!fzMap()) state.routine.freeze={}; state.routine.freeze[k]={r:why,at:t}; fzOpen=false; fzSel=null; if(document.activeElement) document.activeElement.blur(); save(); render(); showStatus("🧊 Заморожено "+fzNm(k)); }
+function fzCancel(k){ if(k<todayStr()||!isFz(k)) return; fzBack(k); delete state.routine.freeze[k]; if(!Object.keys(state.routine.freeze).length) delete state.routine.freeze; save(); render(); showStatus("Заморозку скасовано"); }
+// задачі замороженого дня: важливі, з годиною й повторювані лишаються
+const fzMovable=k=>state.tasks.filter(t=>!t.done&&t.due===k&&t.imp!==3&&!t.time&&!t.rep);
+function fzMove(){ const k=todayStr(), L=fzMovable(k); if(!isFz(k)||!L.length) return; const f=fzMap()[k], to=fzNext(k), ids=f.mv&&f.mv.to===to?f.mv.ids.slice():[];
+  L.forEach(t=>{ t.due=to; if(!ids.includes(t.id)) ids.push(t.id); }); f.mv={ids,to}; save(); render(); }
+function fzBack(k){ const f=fzMap()[k], m=f&&f.mv; if(!m) return; (m.ids||[]).forEach(id=>{ const t=state.tasks.find(x=>x.id===id); if(t&&!t.done&&t.due===m.to) t.due=k; }); delete f.mv; }
+function fzMoveEl(){ const k=todayStr(); if(!isFz(k)) return null; const m=fzMap()[k].mv, L=fzMovable(k); if(!m&&!L.length) return null;
+  const w=document.createElement("div"); w.className="fz-mv";
+  if(m){ const n=(m.ids||[]).length, r=document.createElement("div"); r.className="fz-done"; r.appendChild(document.createTextNode(n+" "+pl(n,"задачу","задачі","задач")+" перенесено на "+fzNm(m.to)+" · ")); const u=document.createElement("button"); u.type="button"; u.className="fz-lk"; u.textContent="Повернути"; u.onclick=()=>{ fzBack(k); save(); render(); }; r.appendChild(u); w.appendChild(r); }
+  if(L.length){ const b=document.createElement("button"); b.type="button"; b.className="fz-go"; b.textContent="Перенести "+L.length+" на "+fzNm(fzNext(k))+" →"; b.onclick=fzMove; w.appendChild(b); }
+  return w; }
+function fzRender(k,past){   // кнопка в шапці, панель, майбутні заморозки, блок самого дня
+  const btn=$("fzBtn"), box=$("fzBox"); if(!btn||!box) return; const t=todayStr(), on=freezeOn()&&!past; btn.hidden=!on; if(!on) fzOpen=false;
+  const ae=document.activeElement; if(fzOpen&&ae&&box.contains(ae)&&ae.type==="text") return;   // не перебудовувати, поки пишеш причину
+  box.innerHTML=""; const el=(g,c,x)=>{ const e=document.createElement(g); if(c) e.className=c; if(x!=null) e.textContent=x; if(g==="button") e.type="button"; return e; };
+  if(on){ const n=fzStock(); btn.textContent="🧊 "+n; btn.setAttribute("aria-expanded",fzOpen); btn.setAttribute("aria-label","Заморозити день, запас "+n); btn.onclick=()=>{ fzOpen=!fzOpen; fzSel=null; renderRoutine(); };
+    if(fzOpen){ const sel=fzSel&&fzSel>=t&&!isFz(fzSel)?fzSel:(isFz(t)?fzNext(t):t), P=el("div","fz-pan"); box.appendChild(P);
+      const st=el("div","fz-st"), a=el("span","","Запас "); for(let i=0;i<FZ_MAX;i++) a.appendChild(el("i",i<n?"":"e","🧊")); st.appendChild(a); st.appendChild(el("span","",n<FZ_MAX?"+1 — "+fzPlus():"максимум")); P.appendChild(st);
+      const C=el("div","fz-cal"); DAY_SHORT.forEach(x=>C.appendChild(el("span","",x.toLowerCase()))); const m=dayKey(mondayOf(new Date())); let inCal=false;
+      for(let i=0;i<21;i++){ const d=fzAdd(m,i), z=isFz(d), b=el("button",(d===t?"t ":"")+(z?"f":d===sel?"s":""),z?"🧊":String(+d.slice(8))); if(d===sel) inCal=true; b.disabled=d<t||z; b.dataset.k=d; b.setAttribute("aria-label",fzNm(d)+(z?", заморожено":"")); b.setAttribute("aria-pressed",d===sel); b.onclick=()=>{ fzSel=d; renderRoutine(); }; C.appendChild(b); } P.appendChild(C);
+      const lb=el("label","fz-od","інша дата "), di=el("input"); di.type="date"; di.min=t; di.max=fzAdd(t,FZ_AHEAD); if(!inCal) di.value=sel; di.onchange=()=>{ const v=di.value; if(v&&v>=di.min&&v<=di.max&&!isFz(v)) fzSel=v; else if(v) showStatus(isFz(v)?"Цей день уже заморожено":"До "+FZ_AHEAD+" днів наперед"); di.blur(); renderRoutine(); }; lb.appendChild(di); P.appendChild(lb);
+      const W=el("div","fz-why"), no=n<1; FZ_WHY.forEach(r=>{ const b=el("button","",r); b.disabled=no; b.onclick=()=>fzSet(sel,r); W.appendChild(b); });
+      const inp=el("input"); inp.type="text"; inp.maxLength=20; inp.placeholder="своє слово"; inp.disabled=no; inp.enterKeyHint="done"; inp.setAttribute("aria-label","Своя причина"); inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); fzSet(sel,inp.value); } }; W.appendChild(inp); P.appendChild(W);
+      P.appendChild(el("div","fz-hint",no?"Запас порожній. Наступна 🧊 — "+fzPlus():"Причина = заморозити "+fzNm(sel))); } }
+  if(!past) Object.keys(fzMap()||{}).filter(d=>d>t).sort().forEach(d=>{ const r=el("div","fz-up"); r.appendChild(el("span","","🧊 "+fzNm(d)+" · "+fzWhy(d))); const x=el("button","fz-lk","Скасувати"); x.setAttribute("aria-label","Скасувати заморозку "+fzNm(d)); x.onclick=()=>fzCancel(d); r.appendChild(x); box.appendChild(r); });
+  if(isFz(k)){ const f=el("div","fz-day"); f.appendChild(el("b","","🧊 "+fzWhy(k))); f.appendChild(el("p","","Серії збережено. Відмічати нічого не треба.")); if(!past){ const x=el("button","fz-lk","Скасувати"); x.onclick=()=>fzCancel(k); f.appendChild(x); } box.appendChild(f); }
+}
 function rtStreak(id){
-  const d=new Date(); if(!rtDone(id,dayKey(d))) d.setDate(d.getDate()-1);
-  let n=0; while(rtDone(id,dayKey(d))&&n<999){n++;d.setDate(d.getDate()-1);} return n;
+  const fz=id==="sleep"?isFzSleep:isFz, d=new Date(); if(!fz(dayKey(d))&&!rtDone(id,dayKey(d))) d.setDate(d.getDate()-1);
+  let n=0; for(let g=0;g<3000&&n<999;g++){ const k=dayKey(d); if(!fz(k)){ if(!rtDone(id,k)) break; n++; } d.setDate(d.getDate()-1); } return n;
 }
 /* v56: рутина заднім числом (лише «Сітка»): rtOff 0|1|2 — сьогодні / вчора / позавчора; не зберігається */
 let rtOff=0;
 const rtDate=off=>{ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-off); return d; };
 const rtKey=()=>dayKey(rtDate(isDiary()?0:rtOff));
 // «ручні» пункти (без type + вода), що того дня не виконані — для червоної крапки й нічної підказки
-function rtMissManual(k){ return (state.routine.items||[]).some(it=>{ if(it.since&&it.since>k) return false; if(!it.type) return !rtDone(it.id,k); if(it.type==="water") return waterMl(k)<(it.goal||2000); return false; }); }
+function rtMissManual(k){ return !isFz(k)&&(state.routine.items||[]).some(it=>{ if(it.since&&it.since>k) return false; if(!it.type) return !rtDone(it.id,k); if(it.type==="water") return waterMl(k)<(it.goal||2000); return false; }); }
 function rtSetOff(o){ rtOff=Math.max(0,Math.min(2,o)); if(rtOff) rtEditing=false; renderRoutine(); }
 function rtRenderDays(){
   const on=!isDiary(), days=$("rtDays"), past=$("rtPast"), night=$("rtNight"), note=$("rtPNote"); if(!days) return;
@@ -3292,13 +3372,13 @@ function rtRenderDays(){
   days.hidden=false; days.innerHTML="";
   [2,1,0].forEach(o=>{ const d=rtDate(o), k=dayKey(d), b=document.createElement("button"); b.type="button"; b.className=o===rtOff?"on":""; b.setAttribute("aria-pressed",o===rtOff);
     const t=o===0?"Сьогодні":DAY_SHORT[(d.getDay()+6)%7]+" "+String(d.getDate()).padStart(2,"0"), sb=o===0?DAY_SHORT[(d.getDay()+6)%7].toLowerCase()+" "+String(d.getDate()).padStart(2,"0"):o===1?"вчора":DAY_FULL[(d.getDay()+6)%7].toLowerCase();
-    b.appendChild(document.createTextNode(t)); const sm=document.createElement("small"); sm.textContent=sb; b.appendChild(sm);
+    b.appendChild(document.createTextNode(t+(o&&isFz(k)?" 🧊":""))); const sm=document.createElement("small"); sm.textContent=sb; b.appendChild(sm);
     if(o&&rtMissManual(k)){ const dt=document.createElement("i"); dt.className="dot"; dt.setAttribute("aria-hidden","true"); b.appendChild(dt); b.setAttribute("aria-label",t+" — є невідмічені пункти"); }
     b.dataset.off=o; b.onclick=()=>rtSetOff(o); days.appendChild(b); });
   const d=rtDate(rtOff), lbl=d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"});
   past.hidden=!rtOff; past.innerHTML="";
-  if(rtOff){ past.appendChild(document.createTextNode("Відмічаєш за "+lbl)); const bk=document.createElement("button"); bk.type="button"; bk.textContent="← Сьогодні"; bk.onclick=()=>rtSetOff(0); past.appendChild(bk); }
-  note.hidden=!rtOff; $("rtCard").classList.toggle("past",!!rtOff);
+  if(rtOff){ past.appendChild(document.createTextNode(isFz(dayKey(d))?"Заморожений день":"Відмічаєш за "+lbl)); const bk=document.createElement("button"); bk.type="button"; bk.textContent="← Сьогодні"; bk.onclick=()=>rtSetOff(0); past.appendChild(bk); }
+  note.hidden=!rtOff||isFz(dayKey(d)); $("rtCard").classList.toggle("past",!!rtOff);
   // нічна підказка 00:00–03:59
   let hide=false; try{ hide=localStorage.getItem("sitka9x9-rtnight")===todayStr(); }catch(e){}
   const y=rtDate(1), show=!rtOff&&new Date().getHours()<4&&!hide&&rtMissManual(dayKey(y));
@@ -3324,8 +3404,9 @@ function renderRoutine(){
   ensureRoutine(); renderedDay=todayStr();
   rtRenderDays();
   const k=rtKey(), past=k!==todayStr(), items=state.routine.items, list=$("rtList"); list.innerHTML="";
-  const sl=sleepOn();
-  let total=items.length+(sl?1:0), doneN=items.filter(it=>rtDone(it.id,k)).length+(sl&&sleepDone(k)?1:0);
+  const sl=sleepOn(), fz=isFz(k), slN=sl&&!isFzSleep(k); fzRender(k,past);
+  $("rtCount").hidden=fz; $("rtBar").parentNode.hidden=fz;
+  let total=items.length+(slN?1:0), doneN=items.filter(it=>rtDone(it.id,k)).length+(slN&&sleepDone(k)?1:0);
   if(past){ const rs=routineStat(k); total=rs.tot; doneN=rs.done; }
   $("rtTitle").textContent=past?"Рутина · "+DAY_FULL[(new Date(k+"T00:00").getDay()+6)%7].toLowerCase()+", "+new Date(k+"T00:00").toLocaleDateString("uk-UA",{day:"numeric",month:"long"}):"Рутина сьогодні";
   $("rtEdit").hidden=past;
@@ -3334,6 +3415,7 @@ function renderRoutine(){
   if(sl&&!rtEditing){ if(past){ const from=Object.keys(state.routine.sleep||{}).sort()[0]; if(from&&k>=from) rtPastAuto(list,null,k,"sleep"); } else renderSleep(list,k); }
   items.forEach((it,idx)=>{
     if(past&&it.since&&it.since>k) return;
+    if(fz&&!rtEditing){ const z=document.createElement("div"), st=rtStreak(it.id); z.className="rt-row fz"; z.innerHTML='<span class="rc" aria-hidden="true">🧊</span><span class="rn"></span><span class="rs"'+(st?rtStA(st):"")+'>'+(st?rtSt(st):"")+'</span>'; z.querySelector(".rn").textContent=rtName(it); z.setAttribute("aria-label",rtName(it)+": день заморожено"); list.appendChild(z); return; }
     if(past&&(it.type==="journal"||it.type==="top3")){ rtPastAuto(list,it,k,it.type); return; }
     const r=document.createElement("div");
     if(rtEditing){
@@ -3386,7 +3468,7 @@ const rtSt=st=>"🔥 "+st;
 const rtStT=st=>"Серія "+st+" "+pl(st,"день","дні","днів")+" поспіль";
 const rtStA=st=>' title="'+rtStT(st)+'" aria-label="'+rtStT(st)+'"';
 function rt14(){ const out=[], t=new Date(); t.setHours(0,0,0,0);
-  for(let k=13;k>=0;k--){ const d=new Date(t); d.setDate(d.getDate()-k); const s=routineStat(dayKey(d)); out.push({d,tot:s.tot,done:s.done,pct:s.tot?Math.round(s.done/s.tot*100):null,today:k===0}); }
+  for(let k=13;k>=0;k--){ const d=new Date(t); d.setDate(d.getDate()-k); const s=routineStat(dayKey(d)); out.push({d,tot:s.tot,done:s.done,pct:s.tot?Math.round(s.done/s.tot*100):null,fz:fzWhy(dayKey(d)),today:k===0}); }
   return out; }
 function rt14Sum(D){ const v=D.filter(x=>x.pct!=null); if(!v.length) return null;
   const by={}; v.forEach(x=>{ const i=(x.d.getDay()+6)%7; (by[i]=by[i]||[]).push(x.pct); });
@@ -3397,11 +3479,11 @@ function renderRtChart(){
   if(!state.routine.items.length&&!sleepOn()){ box.innerHTML='<div class="rtc-empty">Додай пункти рутини, щоб бачити графік</div>'; return; }
   const D=rt14(), S_=rt14Sum(D);
   box.innerHTML='<div class="rtc-h"><b>Виконання рутини · 14 днів</b><span>'+(S_?"середнє "+S_.avg+"% · 100% днів "+S_.full:"немає даних")+'</span></div>'+
-    '<div class="rtc-area"><i class="rtc-goal" aria-hidden="true"></i>'+D.map(x=>{ const cl=x.pct==null?"none":x.pct>=80?"g":x.pct>=50?"y":"r";
-      const ttl=x.d.toLocaleDateString("uk-UA",{day:"numeric",month:"short"})+": "+(x.pct==null?"немає даних":x.pct+"% · "+x.done+"/"+x.tot);
+    '<div class="rtc-area"><i class="rtc-goal" aria-hidden="true"></i>'+D.map(x=>{ const cl=x.fz?"fz":x.pct==null?"none":x.pct>=80?"g":x.pct>=50?"y":"r";
+      const ttl=x.d.toLocaleDateString("uk-UA",{day:"numeric",month:"short"})+": "+(x.fz?"🧊 "+esc(x.fz):x.pct==null?"немає даних":x.pct+"% · "+x.done+"/"+x.tot);
       return '<span class="rtc-b '+cl+(x.today?" today":"")+'" title="'+ttl+'" aria-label="'+ttl+'"'+(x.pct!=null?' style="height:'+Math.max(2,x.pct)+'%"':'')+'></span>'; }).join("")+'</div>'+
     '<div class="rtc-days">'+D.map(x=>'<span'+(x.today?' class="today"':'')+'>'+x.d.getDate()+'</span>').join("")+'</div>'+
-    '<div class="rtc-leg"><span><i class="g"></i>80%+</span><span><i class="y"></i>50–79%</span><span><i class="r"></i>до 50%</span><span><i class="gl"></i>ціль 80%</span></div>';
+    '<div class="rtc-leg"><span><i class="g"></i>80%+</span><span><i class="y"></i>50–79%</span><span><i class="r"></i>до 50%</span><span><i class="gl"></i>ціль 80%</span>'+(D.some(x=>x.fz)?'<span><i class="fz"></i>🧊</span>':'')+'</div>';
 }
 $("rtEdit").onclick=()=>{rtEditing=!rtEditing;renderRoutine();};
 
@@ -3533,7 +3615,7 @@ document.addEventListener("click",e=>{const c=$("calPop"); if(!c.hidden&&!c.cont
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("calPop").hidden) closeCal();});
 renderClock(); setInterval(()=>{renderClock(); if(document.visibilityState==="visible"&&!(document.activeElement&&document.activeElement.classList.contains("tnote"))) renderNowTasks(sortedOpen());},30000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")renderClock();});
-function checkNewDay(){ if(renderedDay&&renderedDay!==todayStr()){ rtOff=0; if(rollFocus()) save(true); render(); } }
+function checkNewDay(){ if(renderedDay&&renderedDay!==todayStr()){ rtOff=0; fzOpen=false; fzSel=null; if(rollFocus()) save(true); render(); } }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkNewDay();});
 setInterval(checkNewDay,60000);
 const tRep=repPicker(null);
@@ -3643,9 +3725,10 @@ function dayActivity(d){
 const hmLevel=n=>n===0?0:n<=2?1:n<=5?2:n<=8?3:4;
 const normMode=()=>S().mode==="grid";   // the day-norm map is used only by the "Сітка" screen; the diary keeps the old sum-of-actions map
 function routineStat(k){
+  if(isFz(k)) return {tot:0,done:0};
   const items=(state.routine&&state.routine.items)||[], act=items.filter(it=>!it.since||it.since<=k);
   let tot=act.length, done=act.filter(it=>rtDone(it.id,k)).length;
-  if(sleepOn()){ const from=Object.keys((state.routine&&state.routine.sleep)||{}).sort()[0]||todayStr(); if(k>=from){ tot++; if(sleepDone(k)) done++; } }
+  if(sleepOn()&&!isFzSleep(k)){ const from=Object.keys((state.routine&&state.routine.sleep)||{}).sort()[0]||todayStr(); if(k>=from){ tot++; if(sleepDone(k)) done++; } }
   return {tot,done};
 }
 function dayNorm(d){
@@ -3655,14 +3738,14 @@ function dayNorm(d){
   const q=(state.quick&&state.quick[k])?Math.min(2,qTasks(k).filter(t=>t.done).length):(ds.q||0);
   const we=d.getDay()===0||d.getDay()===6, norm=rs.tot+5;   // v53: вихідні рахуються так само, як будні
   const pct=Math.min(100,Math.round((rs.done+t3+q)/norm*100));
-  return {pct,rs,t3,q,we,lvl:pct===0?0:pct<20?1:pct<40?2:pct<60?3:pct<80?4:pct<100?5:6};
+  return {pct,rs,t3,q,we,fz:isFz(k),lvl:pct===0?0:pct<20?1:pct<40?2:pct<60?3:pct<80?4:pct<100?5:6};
 }
 function hmStreaks(){
   const today=new Date(); today.setHours(0,0,0,0);
-  let cur=0; const d=new Date(today); if(dayActivity(d).total===0) d.setDate(d.getDate()-1);
-  while(dayActivity(d).total>0&&cur<1000){cur++;d.setDate(d.getDate()-1);}
+  let cur=0; const d=new Date(today); if(!isFz(dayKey(d))&&dayActivity(d).total===0) d.setDate(d.getDate()-1);
+  for(let g=0;g<3000&&cur<1000;g++){ if(!isFz(dayKey(d))){ if(!(dayActivity(d).total>0)) break; cur++; } d.setDate(d.getDate()-1); }
   let best=0,run=0; const s0=new Date(today); s0.setDate(s0.getDate()-26*7);
-  for(const x=new Date(s0);x<=today;x.setDate(x.getDate()+1)){ if(dayActivity(x).total>0){run++;best=Math.max(best,run);} else run=0; }
+  for(const x=new Date(s0);x<=today;x.setDate(x.getDate()+1)){ if(isFz(dayKey(x))) continue; if(dayActivity(x).total>0){run++;best=Math.max(best,run);} else run=0; }
   return {cur,best};
 }
 /* v58: карта сну — та сама сітка, інший вміст. Вибір — localStorage sitka9x9-hmmode (a|s) */
@@ -3687,6 +3770,7 @@ $("hmSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{ if(hmPick===b.d
   const w=$("hmWrap"), x=w.scrollLeft; renderHist(); if(w._user) w.scrollLeft=x; });
 function hmDetail(d){
   if(hmMode()==="s"){ $("hmDay").innerHTML=DAY_SHORT[(d.getDay()+6)%7]+", "+d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+": "+smText(dayKey(d)); return; }
+  if(isFz(dayKey(d))){ $("hmDay").textContent=DAY_SHORT[(d.getDay()+6)%7]+", "+d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+": 🧊 "+fzWhy(dayKey(d))+" · не рахується"; return; }
   if(normMode()){ const n=dayNorm(d);
     $("hmDay").innerHTML=DAY_SHORT[(d.getDay()+6)%7]+", "+d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+": <b>"+n.pct+"%</b> · рутина "+n.rs.done+"/"+n.rs.tot+(top5On()?" · Топ-5 "+(n.t3+n.q)+"/5":" · Топ-3 "+n.t3+"/3 · швидкі "+n.q+"/2")+"";
     return; }
@@ -3703,6 +3787,7 @@ function renderHist(){
   ["Пн","","Ср","","Пт","","Нд"].forEach(t=>{const e=document.createElement("span");e.className="dl";e.textContent=t;box.appendChild(e);});
   const SM=hmMode()==="s", son=sleepOn(), smFrom=SM?(smNights()[0]||{}).k:null, smGoal=SM?sleepCfg().goal:0;
   $("hmTitle").hidden=son; $("hmSeg").hidden=!son; $("hmSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.m==="s")===SM)); if(!SM) $("hmMonths").hidden=true;
+  const csz=Math.max(12,Math.min(22,Math.floor(wrapW/WEEKS)-3)); let anyFz=false;
   let prevM=null, weekSum=0, weekN=0; const curW=isoWeek(today), NM=normMode();
   for(let c=0;c<WEEKS;c++){
     const ws=new Date(start); ws.setDate(ws.getDate()+c*7);
@@ -3719,6 +3804,8 @@ function renderHist(){
       if(SM){
         const m=sleepDur(shRec(k)), lbl=d.toLocaleDateString("uk-UA",{day:"numeric",month:"short"})+": "+(m==null?"сон не записано":smH(m));
         b.className=(m!=null?smCls(m,smGoal):smFrom&&k>=smFrom?"s0":"sx")+(hmSel===k?" sel":""); b.setAttribute("aria-label",lbl); b.title=lbl;
+      } else if(isFz(k)){ anyFz=true;
+        const lbl=d.toLocaleDateString("uk-UA",{day:"numeric",month:"short"})+": 🧊 "+fzWhy(k); b.className="fz"+(hmSel===k?" sel":""); b.setAttribute("aria-label",lbl); b.title=lbl; if(csz>=16) b.textContent="🧊";
       } else if(NM){
         const n=dayNorm(d); if(isoWeek(d)===curW){ weekSum+=n.pct; weekN++; }
         b.className="p"+n.lvl+(hmSel===k?" sel":"");
@@ -3737,7 +3824,7 @@ function renderHist(){
   const cs=Math.max(12,Math.min(22,Math.floor(wrapW/WEEKS)-3)); box.style.setProperty("--cs",cs+"px");
   if(SM) smHead(); else { const st=hmStreaks();
   $("hmStats").innerHTML="серія <b>"+st.cur+" дн.</b> · найдовша "+st.best+" · цей тиждень "+(NM?(weekN?Math.round(weekSum/weekN):0)+"%":weekSum);
-  $("hmLegend").innerHTML=NM?'0% <i class="p0"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i><i class="p6"></i> 100%':'менше <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> більше'; }
+  $("hmLegend").innerHTML=NM?'0% <i class="p0"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i><i class="p6"></i> 100%':'менше <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> більше'; if(anyFz) $("hmLegend").insertAdjacentHTML("beforeend",' <i class="fz"></i> 🧊 заморожено'); }
   if(hmSel) hmDetail(new Date(hmSel+"T00:00")); else hmDetail(today);
   const wrap=$("hmWrap");
   if(!wrap._bound){ wrap._bound=true; wrap.addEventListener("scroll",()=>{ wrap._user=wrap.scrollLeft < wrap.scrollWidth-wrap.clientWidth-8; },{passive:true}); }
@@ -3806,6 +3893,7 @@ const plDM=d=>String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).pad
 function plFacts(days){
   const F={days:days.length,active:days.some(d=>dayActivity(d).total>0)};
   if(!days.length||!F.active) return F;
+  const DF=days.filter(d=>!isFz(dayKey(d))), dl=DF.length;   // v59: денні показники — без заморожених днів; усі заморожені → null
   const today=plToday(), start=days[0].getTime(), end=plAddDays(days[days.length-1],1).getTime(), now=Date.now();
   const M=plMap(), inC=key=>{ const a=M[key]; return Array.isArray(a)&&a.length?a:null; };
   const tasks=state.tasks||[], doneIn=t=>t.done&&t.doneAt>=start&&t.doneAt<end;
@@ -3823,7 +3911,7 @@ function plFacts(days){
   [F.navOnTime,F.navEarly]=onTime(nav);
   F.navHours=nav?tasks.filter(t=>doneIn(t)&&nav.includes(t.cat)).reduce((a,t)=>a+(t.dur>0?t.dur:30),0)/60:null;
   F.navCore=core("uni");
-  F.navReg=nav?days.filter(d=>{ const a=d.getTime(), b=plAddDays(d,1).getTime(); return tasks.some(t=>t.done&&t.doneAt>=a&&t.doneAt<b&&nav.includes(t.cat)); }).length/days.length*100:null;
+  F.navReg=nav&&dl?DF.filter(d=>{ const a=d.getTime(), b=plAddDays(d,1).getTime(); return tasks.some(t=>t.done&&t.doneAt>=a&&t.doneAt<b&&nav.includes(t.cat)); }).length/dl*100:null;
   F.navProj=projPace(nav);
   F.karTasks=kar?cnt(t=>defMap?t.cat==="work":kar.includes(t.cat)):null;
   F.karProj=projPace(kar); F.karCoreW=core("work"); F.karCoreF=core("fin");
@@ -3832,31 +3920,31 @@ function plFacts(days){
   // Top-3 / quick: live lists for the last 60 days, dayStat (t3n/qn) for older days, otherwise unknown
   const lim=dayKey(plAddDays(today,-60)); let t3Days=0,t3Full=0,t3Sel=0,t3Done=0,qSel=0,qDone=0,finSel=0,finDone=0;
   let minDays=0;
-  if(top5On()) days.forEach(d=>{ const k=dayKey(d), ds=(state.dayStat||{})[k];
+  if(top5On()) DF.forEach(d=>{ const k=dayKey(d), ds=(state.dayStat||{})[k];
     if(k>=lim){ const ts=t3Tasks(k), dn=ts.filter(t=>t.done).length; t3Days++; if(ts.length>=3) t3Full++; if(dn>=3) minDays++; t3Sel+=ts.length; t3Done+=dn;
       finSel+=ts.length; finDone+=ts.filter(t=>t.done&&t.doneAt&&dayKey(new Date(t.doneAt))===k).length; }
     else if(ds&&ds.t3n!=null){ const n=ds.t3n+(ds.qn||0), dn=(ds.t3||0)+(ds.q||0); t3Days++; if(n>=3) t3Full++; if(dn>=3) minDays++; t3Sel+=n; t3Done+=dn; } });
-  else days.forEach(d=>{ const k=dayKey(d), ds=(state.dayStat||{})[k];
+  else DF.forEach(d=>{ const k=dayKey(d), ds=(state.dayStat||{})[k];
     if(k>=lim){ const ids=((state.top3||{})[k]||[]), ts=ids.map(id=>tasks.find(t=>t.id===id)).filter(Boolean);
       t3Days++; if(ids.length>=3) t3Full++; t3Sel+=ts.length; t3Done+=ts.filter(t=>t.done).length;
       finSel+=ts.length; finDone+=ts.filter(t=>t.done&&t.doneAt&&dayKey(new Date(t.doneAt))===k).length;
       const qs=((state.quick||{})[k]||[]).map(id=>tasks.find(t=>t.id===id)).filter(Boolean); qSel+=qs.length; qDone+=qs.filter(t=>t.done).length; }
     else if(ds&&ds.t3n!=null){ t3Days++; if(ds.t3n>=3) t3Full++; t3Sel+=ds.t3n; t3Done+=ds.t3||0; if(ds.qn!=null){ qSel+=ds.qn; qDone+=ds.q||0; } } });
   F.disT3days=t3Days?t3Full/t3Days*100:null; F.disT3done=t3Sel?t3Done/t3Sel*100:null; F.disQuick=top5On()?(t3Days?minDays/t3Days*100:null):(qSel?qDone/qSel*100:null);
-  const dueP=tasks.filter(t=>{ if(!t.due) return false; const dt=new Date(t.due+"T00:00").getTime(); return dt>=start&&dt<end&&(t.done||dueTs(t)<now); });
+  const dueP=tasks.filter(t=>{ if(!t.due||isFz(t.due)) return false; const dt=new Date(t.due+"T00:00").getTime(); return dt>=start&&dt<end&&(t.done||dueTs(t)<now); });
   F.disNoLate=dueP.length?dueP.filter(t=>t.done&&t.doneAt<=dueTs(t)).length/dueP.length*100:null;
-  let mpN=0,mpS=0; days.forEach(d=>{ const m=(state.mplan||{})[dayKey(d)]; if(m&&m.n){ mpN+=m.n; mpS+=Math.min(m.n,Object.keys(m.s||{}).length); } });
+  let mpN=0,mpS=0; DF.forEach(d=>{ const m=(state.mplan||{})[dayKey(d)]; if(m&&m.n){ mpN+=m.n; mpS+=Math.min(m.n,Object.keys(m.s||{}).length); } });
   F.disPlan=mpN?mpS/mpN*100:null;
-  F.disJournal=days.filter(d=>jFilled(dayKey(d))>=2).length/days.length*100;
+  F.disJournal=dl?DF.filter(d=>jFilled(dayKey(d))>=2).length/dl*100:null;
   const slp=dd=>{ const v=dd.map(d=>sleepMin(dayKey(d))).filter(x=>x!=null); return v.length?Math.min(100,v.reduce((a,b)=>a+b,0)/v.length/480*100):null; };
   F.eneSleep=slp(days);
   const ups=days.map(d=>hm2min(sleepRec(dayKey(d)).up)).filter(x=>x!=null);
   if(ups.length>=2){ const mu=ups.reduce((a,b)=>a+b,0)/ups.length, sd=Math.sqrt(ups.reduce((a,b)=>a+(b-mu)*(b-mu),0)/ups.length); F.eneWake=Math.max(0,Math.min(100,100-1.5*sd)); } else F.eneWake=null;
   const wItem=(state.routine.items||[]).find(it=>it.type==="water");
-  F.eneWater=wItem?days.filter(d=>waterMl(dayKey(d))>=(wItem.goal||2000)).length/days.length*100:null;
+  F.eneWater=wItem&&dl?DF.filter(d=>waterMl(dayKey(d))>=(wItem.goal||2000)).length/dl*100:null;
   const rs=days.map(d=>routineStat(dayKey(d))).filter(r=>r.tot>0);
   F.eneRoutine=rs.length?rs.reduce((a,r)=>a+r.done/r.tot,0)/rs.length*100:null;
-  F.eneStreak=rs.length?rs.filter(r=>r.done>=r.tot).length/days.length*100:null;
+  F.eneStreak=rs.length?rs.filter(r=>r.done>=r.tot).length/dl*100:null;
   F.eneCore=core("str");
   F.fokCore=core("ph"); F.fokDeep=cnt(t=>t.dur>=90); F.fokLong=cnt(t=>t.dur>=60);
   F.fokFinish=finSel?finDone/finSel*100:null;
@@ -3869,7 +3957,7 @@ function plFacts(days){
   let run=0,best=0; days.forEach(d=>{ const v=scr(d), a=scrAvg(d); if(v!=null&&a.n>=1&&v<=a.avg){ run++; best=Math.max(best,run); } else run=0; });
   F.fokHold=smOk?best/sms.length*100:null;
   F.balCore=core("rec"); F.balTasks=bal?cnt(t=>bal.includes(t.cat)):null;
-  F.balGrat=days.filter(d=>{ const g=dayData(isoWeek(d),(d.getDay()+6)%7).grat; return g&&g.trim().length>=2; }).length/days.length*100;
+  F.balGrat=dl?DF.filter(d=>{ const g=dayData(isoWeek(d),(d.getDay()+6)%7).grat; return g&&g.trim().length>=2; }).length/dl*100:null;
   const we=days.filter(d=>d.getDay()===0||d.getDay()===6), work=(nav||[]).concat(kar||[]);
   F.balWeekend=we.length?we.filter(d=>{ const a=d.getTime(), b=plAddDays(d,1).getTime(); return tasks.filter(t=>t.done&&t.doneAt>=a&&t.doneAt<b&&work.includes(t.cat)).reduce((s,t)=>s+(t.dur>0?t.dur:30),0)<=180; }).length/we.length*100:null;
   F.balSleepWe=we.length?slp(we):null; F.balClose=null;
@@ -4586,6 +4674,7 @@ function renderJournal(){
   }
   const sd=new Date(weekStart); sd.setDate(sd.getDate()+selDay);
   $("dayTitle").textContent=DAY_FULL[selDay]+", "+sd.toLocaleDateString("uk-UA",{day:"numeric",month:"long"})+(isCur&&selDay===todayIdx()?" · сьогодні":"");
+  { const z=dayKey(sd), b=$("jFz"); b.hidden=!isFz(z); b.textContent=isFz(z)?"🧊 "+fzWhy(z):""; }
   const dd=dayData(w,selDay);
   $("dGood").value=dd.good||""; $("dBad").value=dd.bad||""; $("dNext").value=dd.next||""; $("dGrat").value=dd.grat||"";
   applyDump(); $("journalCard").classList.toggle("j2",learnOn()); $("learnBox").hidden=!learnOn(); $("dLearn").value=dd.learn||""; $("learnNew").hidden=todayStr()>=LEARN_NEW_UNTIL;
@@ -4601,10 +4690,11 @@ function renderJournal(){
 function renderWeekJournal(){
   const w=wk(), box=$("weekJournal"); box.innerHTML=""; let any=false;
   for(let i=0;i<7;i++){
-    const dd=dayData(w,i); if(!dayHas(w,i)&&!(dd.sm>0)&&!(siOn()&&siHas(dd))) continue; any=true;
-    const d=new Date(weekStart); d.setDate(d.getDate()+i);
+    const d=new Date(weekStart); d.setDate(d.getDate()+i); const fz=fzWhy(dayKey(d));
+    const dd=dayData(w,i); if(!fz&&!dayHas(w,i)&&!(dd.sm>0)&&!(siOn()&&siHas(dd))) continue; any=true;
     const el=document.createElement("div"); el.className="wj";
     const t=document.createElement("b"); t.textContent=DAY_FULL[i]+", "+d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"}); el.appendChild(t);
+    if(fz){ const z=document.createElement("div"); z.textContent="🧊 "+fz; el.appendChild(z); }
     JFL().forEach(([k,label])=>{ if(!dd[k])return; const r=document.createElement("div"); r.textContent=label+": "; const sp=document.createElement("span"); sp.textContent=dd[k]; r.appendChild(sp); el.appendChild(r); });
     if(dd.learn){ const r=document.createElement("div"); r.textContent="Навчився: "; const sp=document.createElement("span"); sp.textContent=dd.learn; r.appendChild(sp); el.appendChild(r); }
     const sl=siLine(dd,"соцмережі загалом");
@@ -4698,13 +4788,15 @@ function buildReport(){
   const wn=state.weekNotes[w]||{};
   L.push(""); L.push("## Журнал тижня");
   let anyDay=false;
-  for(let i=0;i<7;i++){ const dd=dayData(w,i); if(!dayHas(w,i)&&!(dd.sm>0)&&!(siOn()&&siHas(dd)))continue; anyDay=true; const d=new Date(weekStart); d.setDate(d.getDate()+i);
+  const fzK=[0,1,2,3,4,5,6].map(i=>{ const d=new Date(weekStart); d.setDate(d.getDate()+i); return dayKey(d); }), fzI=fzK.map(isFz);   // v59: заморожені дні тижня
+  for(let i=0;i<7;i++){ const dd=dayData(w,i); if(!fzI[i]&&!dayHas(w,i)&&!(dd.sm>0)&&!(siOn()&&siHas(dd)))continue; anyDay=true; const d=new Date(weekStart); d.setDate(d.getDate()+i);
     L.push("### "+DAY_FULL[i]+", "+d.toLocaleDateString("uk-UA",{day:"numeric",month:"long"}));
+    if(fzI[i]) L.push("🧊 "+fzWhy(fzK[i]));
     JFL().forEach(([k,label])=>{if(dd[k])L.push(label+": "+dd[k].replace(/\n+/g," / "));});
     if(dd.learn) L.push("Навчився: "+dd.learn.replace(/\n+/g," / "));
     const sl=siLine(dd,"соцмережі загалом"); if(sl) L.push(sl); else if(dd.sm>0) L.push("Соцмережі: "+fmtMin(dd.sm)); }
   if(!anyDay) L.push("Щоденних записів немає.");
-  if(learnOn()){ let n=0; for(let i=0;i<7;i++){ const x=dayData(w,i).learn; if(x&&x.trim()) n++; } L.push("Навчився за тиждень: "+n+" "+pl(n,"запис","записи","записів")+" з 7"); }
+  if(learnOn()){ let n=0; for(let i=0;i<7;i++){ const x=dayData(w,i).learn; if(!fzI[i]&&x&&x.trim()) n++; } L.push("Навчився за тиждень: "+n+" "+pl(n,"запис","записи","записів")+" з "+(7-fzI.filter(Boolean).length)); }
   L.push("Фокус наступного тижня: "+(wn.focus||"—"));
   if(siOn()){ const vals=(off,fn)=>{ const r=[]; for(let i=0;i<7;i++){ const d=new Date(weekStart); d.setDate(d.getDate()+i-off); const v=fn(d); if(v!=null) r.push(v); } return r; };
     const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length), sg=df=>(df<0?"−":df>0?"+":"±")+fmtMin(Math.abs(df));
@@ -4720,27 +4812,29 @@ function buildReport(){
       if(prev.length){ const pa=Math.round(avg(prev)), df=ca-pa; line+=" · минулий тиждень "+fmtMin(pa)+" ("+(df<0?"−":df>0?"+":"±")+fmtMin(Math.abs(df))+")"; }
       L.push(line); } }
   ensureRoutine();
-  const isCurW=w===isoWeek(new Date()), nDays=isCurW?todayIdx()+1:7;
+  const isCurW=w===isoWeek(new Date()), nDays=isCurW?todayIdx()+1:7, nLive=nDays-fzI.slice(0,nDays).filter(Boolean).length;
   { const bl=boredReportLine(w); if(bl) L.push(bl); }
   L.push(""); L.push("## Щоденна рутина ("+(isCurW?"за "+nDays+" дн. цього тижня":"за тиждень")+")");
-  state.routine.items.forEach(it=>{ if(it.type==="water"){ let c=0,sum=0; for(let i=0;i<nDays;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);const ml=waterMl(dayKey(d));sum+=ml;if(ml>=(it.goal||2000))c++;}
-      L.push("- Вода 2 л: "+c+"/"+nDays+" (у середньому "+Math.round(sum/nDays)+" мл на день)"); return; }
-    let c=0;for(let i=0;i<nDays;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);if(rtDone(it.id,dayKey(d)))c++;}
-    L.push("- "+rtName(it)+": "+c+"/"+nDays+(isCurW?" (серія "+rtStreak(it.id)+" дн.)":""));});
+  if(fzI.some(Boolean)) L.push("🧊 Заморожено: "+fzK.filter((k,i)=>fzI[i]).map(k=>fzNm(k)+" ("+fzWhy(k)+")").join(", "));
+  state.routine.items.forEach(it=>{ if(it.type==="water"){ let c=0,sum=0; for(let i=0;i<nDays;i++){if(fzI[i])continue;const d=new Date(weekStart);d.setDate(d.getDate()+i);const ml=waterMl(dayKey(d));sum+=ml;if(ml>=(it.goal||2000))c++;}
+      L.push("- Вода 2 л: "+c+"/"+nLive+" (у середньому "+(nLive?Math.round(sum/nLive):0)+" мл на день)"); return; }
+    let c=0;for(let i=0;i<nDays;i++){if(fzI[i])continue;const d=new Date(weekStart);d.setDate(d.getDate()+i);if(rtDone(it.id,dayKey(d)))c++;}
+    L.push("- "+rtName(it)+": "+c+"/"+nLive+(isCurW?" (серія "+rtStreak(it.id)+" дн.)":""));});
   if(!isDiary()&&(state.routine.items.length||sleepOn())){ const S_=rt14Sum(rt14()); if(S_) L.push("- Рутина за 14 днів: середнє "+S_.avg+"% · 100% днів "+S_.full+" · найслабший день тижня: "+S_.weak); }
-  if(state.mplan){let n=0,pr=0,tp=0;for(let i=0;i<nDays;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);const m=state.mplan[dayKey(d)];if(!m||!m.n)continue;n+=m.n;Object.values(m.s||{}).forEach(v=>{pr++;if(v==="top"||v==="exist")tp++;});}
+  if(state.mplan){let n=0,pr=0,tp=0;for(let i=0;i<nDays;i++){if(fzI[i])continue;const d=new Date(weekStart);d.setDate(d.getDate()+i);const m=state.mplan[dayKey(d)];if(!m||!m.n)continue;n+=m.n;Object.values(m.s||{}).forEach(v=>{pr++;if(v==="top"||v==="exist")tp++;});}
     if(n) L.push("- Ранковий план: розібрано "+pr+" з "+n+" пунктів, у Топ-3 потрапило "+tp);}
-  if(top5On()&&(state.top3||state.quick)){let tot=0,dn=0,mn=0;for(let i=0;i<nDays;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);const ts=t3Tasks(dayKey(d)),x=ts.filter(t=>t.done).length;tot+=ts.length;dn+=x;if(x>=3)mn++;}
+  if(top5On()&&(state.top3||state.quick)){let tot=0,dn=0,mn=0;for(let i=0;i<nDays;i++){if(fzI[i])continue;const d=new Date(weekStart);d.setDate(d.getDate()+i);const ts=t3Tasks(dayKey(d)),x=ts.filter(t=>t.done).length;tot+=ts.length;dn+=x;if(x>=3)mn++;}
     if(tot) L.push("- Топ-5 дня: виконано "+dn+" з "+tot+" (днів з ≥3 виконаними: "+mn+")");}
-  else if(state.top3){let tot=0,dn=0,days=0;for(let i=0;i<nDays;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);const ts=t3Tasks(dayKey(d));if(ts.length)days++;tot+=ts.length;dn+=ts.filter(t=>t.done).length;}
+  else if(state.top3){let tot=0,dn=0,days=0;for(let i=0;i<nDays;i++){if(fzI[i])continue;const d=new Date(weekStart);d.setDate(d.getDate()+i);const ts=t3Tasks(dayKey(d));if(ts.length)days++;tot+=ts.length;dn+=ts.filter(t=>t.done).length;}
     if(tot) L.push("- Топ-3 дня: виконано "+dn+" з "+tot+" (днів з вибраним Топ-3: "+days+")");
-    let qt=0,qd=0; for(let i=0;i<nDays;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);const qs=qTasks(dayKey(d));qt+=qs.length;qd+=qs.filter(t=>t.done).length;}
+    let qt=0,qd=0; for(let i=0;i<nDays;i++){if(fzI[i])continue;const d=new Date(weekStart);d.setDate(d.getDate()+i);const qs=qTasks(dayKey(d));qt+=qs.length;qd+=qs.filter(t=>t.done).length;}
     if(qt) L.push("- Швидкі задачі дня: виконано "+qd+" з "+qt);}
   if(isCurW&&state.daily){let tot=0,dn=0;for(let i=0;i<nDays;i++){const d=new Date(weekStart);d.setDate(d.getDate()+i);(state.daily[dayKey(d)]||[]).forEach(pk=>{const p=pIdx(pk.p);if(p<0)return;tot++;if(isDone(p,pk.i,w))dn++;});}
     if(tot) L.push("- Щоденні підказки з сітки: виконано "+dn+" з "+tot);}
   const st_=hmStreaks(); L.push(""); L.push("## Активність: серія "+st_.cur+" дн., найдовша "+st_.best+" дн.");
-  if(normMode()){ const ps=[]; for(let i=0;i<nDays;i++){ const d=new Date(weekStart); d.setDate(d.getDate()+i); ps.push({n:DAY_SHORT[i],p:dayNorm(d).pct}); }
-    if(ps.length) L.push("Норма дня (рутина + "+(top5On()?"Топ-5":"Топ-3 + швидкі")+"): "+(isCurW?"цей тиждень ":"тиждень ")+Math.round(ps.reduce((a,x)=>a+x.p,0)/ps.length)+"% · "+ps.map(x=>x.n+" "+x.p+"%").join(" · ")); }
+  if(normMode()){ const ps=[]; for(let i=0;i<nDays;i++){ const d=new Date(weekStart); d.setDate(d.getDate()+i); ps.push({n:DAY_SHORT[i],p:dayNorm(d).pct,fz:fzI[i]}); }
+    const pv=ps.filter(x=>!x.fz);
+    if(ps.length) L.push("Норма дня (рутина + "+(top5On()?"Топ-5":"Топ-3 + швидкі")+"): "+(isCurW?"цей тиждень ":"тиждень ")+(pv.length?Math.round(pv.reduce((a,x)=>a+x.p,0)/pv.length)+"%":"—")+" · "+ps.map(x=>x.n+" "+(x.fz?"🧊":x.p+"%")).join(" · ")); }
   { const pl=plReportLines(); if(pl.length){ L.push(""); pl.forEach(x=>L.push(x)); } }
   L.push(""); L.push("## Динаміка (виконано дій з 64)");
   const hist=[]; for(let k=5;k>=0;k--){const d=new Date(weekStart);d.setDate(d.getDate()-7*k);const x=isoWeek(d);hist.push("т"+x.split("-W")[1]+": "+weekTotal(x));}
@@ -5718,7 +5812,7 @@ function hxTop5(box,compact){
   const k=todayStr(), all=t3Tasks(k), dn=all.filter(t=>t.done).length;
   const list=hxEl("div","hx-list"); all.forEach((t,i)=>list.appendChild(hxTaskRow(t,compact?null:"①②③④⑤"[i])));
   for(let s=all.length;s<5;s++){ const b=hxEl("button","hx-add","+ задача"); b.type="button"; b.onclick=()=>{ t3Picking=t3Picking==="top"?null:"top"; renderHomeAlt(); renderTop3(); }; list.appendChild(b); }
-  box.appendChild(list);
+  box.appendChild(list); { const z=fzMoveEl(); if(z) box.appendChild(z); }
   if(t3Picking&&all.length<5) t5Picker(box);
   return {n:all.length,dn};
 }
@@ -5742,7 +5836,7 @@ function hxFocusRows(box){
   return Math.round(sum/v.items.length);
 }
 function focusAvg(){ const v=focusView(fkCurW()); if(!v.items.length) return null; return Math.round(v.items.reduce((s,x)=>s+(x.p||0),0)/v.items.length); }
-function sleepStreakN(){ const d=new Date(); if(!sleepDone(dayKey(d))) d.setDate(d.getDate()-1); let n=0; while(sleepDone(dayKey(d))&&n<999){ n++; d.setDate(d.getDate()-1); } return n; }
+const sleepStreakN=()=>rtStreak("sleep");
 function hxSleep7(box,withTimes){
   const D=[]; for(let k=6;k>=0;k--){ const d=new Date(); d.setDate(d.getDate()-k); D.push({d,m:sleepMin(dayKey(d))}); }
   const v=D.filter(x=>x.m!=null), goal=sleepCfg().goal;
@@ -5777,9 +5871,9 @@ function hxDayList(box){
 function hxRoutineState(){ const k=todayStr(), rs=routineStat(k);
   const L=[]; if(sleepOn()) L.push({id:"sleep",t:"Сон",done:sleepDone(k),auto:true});
   state.routine.items.forEach(it=>{ if(it.since&&it.since>k) return; L.push({id:it.id,t:rtName(it),done:rtDone(it.id,k),auto:!!it.type&&it.type!=="water",water:it.type==="water",it}); });
-  return {rs,L}; }
+  return {rs,L,fz:fzWhy(k)}; }
 function rtDot(x){ const b=hxEl("button","mn-dot"+(x.done?" on":"")); b.type="button"; b.title=x.t+(x.done?" · виконано":""); b.setAttribute("aria-label",x.t+(x.done?": виконано":": ще ні"));
-  b.onclick=()=>{ if(x.water){ const it=x.it, k=todayStr(), ml=(state.routine.water||{})[k]||0; state.routine.water=state.routine.water||{}; state.routine.water[k]=ml+(it.glass||250); save(); renderRoutine(); render(); return; }
+  b.onclick=()=>{ if(isFz(todayStr())&&x.id!=="sleep"){ showStatus("🧊 День заморожено"); return; } if(x.water){ const it=x.it, k=todayStr(), ml=(state.routine.water||{})[k]||0; state.routine.water=state.routine.water||{}; state.routine.water[k]=ml+(it.glass||250); save(); renderRoutine(); render(); return; }
     if(x.auto){ showStatus("Цей пункт рахується автоматично"); return; } rtToggle(x.id,todayStr()); render(); };
   return b; }
 /* ---- layouts ---- */
@@ -5823,7 +5917,7 @@ function hlMin(alt){
   else s1.appendChild(hxEl("div","mn-meta","Відкритих задач немає."));
   w.appendChild(s1);
   const s2=hxEl("section","mn-sec"); s2.appendChild(mnLbl("Топ-5"," · "+dn+" з "+all.length+" · мінімум 3")); hxTop5(s2,true); w.appendChild(s2);
-  const R=hxRoutineState(); const s3=hxEl("section","mn-sec"); s3.appendChild(mnLbl("Рутина"," · "+R.rs.done+" з "+R.rs.tot));
+  const R=hxRoutineState(); const s3=hxEl("section","mn-sec"); s3.appendChild(mnLbl("Рутина",R.fz?" · 🧊 "+R.fz:" · "+R.rs.done+" з "+R.rs.tot));
   const dots=hxEl("div","mn-dots"); R.L.forEach(x=>dots.appendChild(rtDot(x))); s3.appendChild(dots); w.appendChild(s3);
   const ft=hxEl("div","mn-foot"); const sm=sleepMin(k), ss=sleepStreakN(), fa=focusAvg();
   ft.appendChild(hxEl("span","","Сон "+(sm!=null?fmtDur(sm):"—")+(ss?" · 🔥 "+ss:"")));
@@ -5981,7 +6075,7 @@ function hxTile(lbl,val,sub,cls){ const t=hxEl("section","card mx-tile "+(cls||"
 function hlMax(alt){
   const k=todayStr(), now=new Date(), R=hxRoutineState(), all5=t3Tasks(k), dn5=all5.filter(t=>t.done).length;
   // row 1 — 6 tiles
-  alt.appendChild(hxTile("Рутина",R.rs.tot?Math.round(R.rs.done/R.rs.tot*100)+"%":"—",R.rs.done+" з "+R.rs.tot));
+  alt.appendChild(hxTile("Рутина",R.fz?"🧊":R.rs.tot?Math.round(R.rs.done/R.rs.tot*100)+"%":"—",R.fz||R.rs.done+" з "+R.rs.tot));
   alt.appendChild(hxTile("Топ-5",dn5+"/"+all5.length,dn5>=3?"мінімум ✓":"ще "+(3-dn5)+" до мінімуму"));
   const sm=sleepMin(k), goal=sleepCfg().goal;
   const st=hxTile("Сон",sm==null?"—":Math.floor(sm/60)+":"+String(sm%60).padStart(2,"0"),sm==null?"ще не записано":(sm>=goal?"+":"−")+Math.abs(sm-goal)+" хв від цілі"); if(sm!=null) st.querySelector(".mx-s").classList.add(sm>=goal?"ok":"bad"); alt.appendChild(st);
@@ -6002,10 +6096,10 @@ function hlMax(alt){
   } else pl.appendChild(hxEl("div","empty","Ранковий план ще не надійшов"));
   const t5=hxEl("div","mx-top5"); alt.appendChild(t5); homeMove("top3",t5);
   // row 3 — routine · day · next
-  const rc=hxCard("Рутина сьогодні","mx-rt",R.rs.done+" з "+R.rs.tot); alt.appendChild(rc);
+  const rc=hxCard("Рутина сьогодні","mx-rt",R.fz?"🧊 "+R.fz:R.rs.done+" з "+R.rs.tot); alt.appendChild(rc);
   R.L.slice(0,6).forEach(x=>{ const r=hxEl("div","mx-ri"+(x.done?" on":"")); const d=rtDot(x); r.appendChild(d); r.appendChild(hxEl("span","",x.t)); rc.appendChild(r); });
   const D=rt14(), S_=rt14Sum(D); const bars=hxEl("div","hx-bars mx-14");
-  D.forEach(x=>{ const c=hxEl("span","hx-bc"); const b=hxEl("i",x.pct==null?"none":x.pct>=80?"g":x.pct>=50?"y":"r"); if(x.pct!=null) b.style.height=Math.max(3,x.pct)+"%"; b.title=fmt(x.d)+": "+(x.pct==null?"немає даних":x.pct+"%"); c.appendChild(b); bars.appendChild(c); });
+  D.forEach(x=>{ const c=hxEl("span","hx-bc"); const b=hxEl("i",x.fz?"fz":x.pct==null?"none":x.pct>=80?"g":x.pct>=50?"y":"r"); if(x.pct!=null) b.style.height=Math.max(3,x.pct)+"%"; b.title=fmt(x.d)+": "+(x.fz?"🧊 "+x.fz:x.pct==null?"немає даних":x.pct+"%"); c.appendChild(b); bars.appendChild(c); });
   rc.appendChild(bars); rc.appendChild(hxEl("div","hx-sub",S_?"сер. "+S_.avg+"%":"немає даних"));
   const dy=hxCard("День","mx-day"); hxDayList(dy); alt.appendChild(dy);
   const nx=hxCard("Далі за пріоритетом","mx-next"); hxNext(nx,4); alt.appendChild(nx);
@@ -6027,7 +6121,7 @@ function hlMax(alt){
   // row 5 — activity · projects · dump
   const ac=hxCard("Активність · 26 тижнів","mx-act"); const hm_=hxEl("div","mx-hm");
   const t0=new Date(); t0.setHours(0,0,0,0); const start=mondayOf(new Date(t0.getTime()-25*7*864e5));
-  for(let c=0;c<26;c++){ const col=hxEl("span","mx-hc"); for(let r=0;r<7;r++){ const d=new Date(start); d.setDate(d.getDate()+c*7+r); const i_=hxEl("i",d>t0?"fut":"p"+dayNorm(d).lvl); col.appendChild(i_); } hm_.appendChild(col); }
+  for(let c=0;c<26;c++){ const col=hxEl("span","mx-hc"); for(let r=0;r<7;r++){ const d=new Date(start); d.setDate(d.getDate()+c*7+r); const z=isFz(dayKey(d)), i_=hxEl("i",d>t0?"fut":z?"fz":"p"+dayNorm(d).lvl); if(z&&d<=t0) i_.title=fmt(d)+": 🧊 "+fzWhy(dayKey(d)); col.appendChild(i_); } hm_.appendChild(col); }
   ac.appendChild(hm_); alt.appendChild(ac);
   const pj=hxCard("Проєкти","mx-proj"); const act=activeProjects().slice(0,3);
   if(!act.length) pj.appendChild(hxEl("div","empty","Активних проєктів немає."));
